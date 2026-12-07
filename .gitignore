@@ -1,0 +1,7 @@
+# Ocultar entornos y llaves de desarrollo
+.env
+*.local
+/payment-portal/environment.php
+/node_modules/
+.DS_Store
+Thumbs.db

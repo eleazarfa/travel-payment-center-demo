@@ -1,0 +1,456 @@
+// Variables de Paleta y Layout corporativo
+$primary-color: #0073aa
+$primary-hover: #005983
+$success-color: #27ae60
+$text-dark: #1a1a1a
+$text-muted: #666
+$bg-light: #fafafa
+$border-color: #e0e0e0
+$border-radius: 6px
+
+#cover
+  display: none
+
+.payment-center-container
+  margin: 0 auto
+  padding: 0 0 20px
+  box-sizing: border-box
+
+  .brand-header
+    text-align: center
+    margin: 20px 0 30px
+
+  .payment-grid-layout
+    display: grid
+    grid-template-columns: 1fr 1fr
+    gap: 30px
+    transition: all 0.3s ease-in-out
+
+    &.stripe-active, &.clover-active
+      grid-template-columns: 1fr
+
+  // Tarjetas modulares de información y checkout
+  .info-section, .checkout-section, .secure-instructions-card, .thank-you-card
+    background: #ffffff
+    padding: 30px
+    border-radius: $border-radius
+    border: 1px solid $border-color
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02)
+
+  .info-section
+    background: $bg-light
+    
+    .policy-notice-box
+      background: #fff9e6
+      padding: 15px
+      border-left: 4px solid #f0ad4e
+      font-size: 13.5px
+      margin-top: 20px
+      line-height: 1.5
+      border-radius: 0 $border-radius $border-radius 0
+      
+      a.policy-notice-link
+        color: $primary-color
+        text-decoration: underline
+        font-weight: 600
+
+  // Elementos de Formulario Estructurales
+  .form-group
+    margin-bottom: 18px
+    
+    label
+      display: block
+      margin-bottom: 6px
+      font-weight: 500
+      font-size: 14px
+      color: $text-dark
+      
+    input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select
+      width: 100%
+      padding: 10px
+      border: 1px solid $border-color
+      border-radius: 4px
+      font-size: 14px
+      box-sizing: border-box
+      transition: border 0.2s
+      height: 40px
+      
+      &:focus
+        outline: none
+        border-color: $primary-color
+
+  .form-row
+    display: grid
+    grid-template-columns: 1fr 1fr
+    gap: 15px
+
+  // 🔒 Componente de Resumen de Pago (Nativo SASS sin código inline)
+  .payment-summary-card
+    margin: 20px 0
+    padding: 15px
+    border: 1px solid $border-color
+    background: lighten($bg-light, 2%)
+    display: none
+    border-radius: $border-radius
+
+    &.active
+      display: block
+
+    &__title
+      margin-top: 0
+      font-size: 15px
+      color: $text-dark
+      font-weight: 600
+
+    &__table
+      width: 100%
+      border-collapse: collapse
+      font-size: 14px
+      
+      td
+        padding: 6px 0
+        color: $text-dark
+        border-bottom: none
+
+    &__val-applied
+      text-align: right
+      font-weight: bold
+
+    &__val-fee
+      text-align: right
+      font-weight: bold
+      color: #c0392b
+
+    &__total-row
+      border-top: 1px solid darken($border-color, 12%)
+      
+      td
+        padding: 10px 0 !important
+        font-weight: bold
+        font-size: 16px
+        
+        &:last-child
+          text-align: right
+          color: $primary-color
+
+  .legal-checkbox-container
+    margin: 20px 0
+    
+    .checkbox-label
+      font-size: 12px
+      display: flex
+      align-items: flex-start
+      gap: 20px
+      cursor: pointer
+      line-height: 1.4
+      color: #333
+      
+      input
+        margin-top: 3px
+        width: 30px
+
+  .captcha-container
+    width: 100%
+    margin-top: 14px
+    margin-bottom: 0
+    overflow: visible
+
+    .cf-turnstile
+      width: 100% !important
+      max-width: 100%
+      min-height: 80px
+
+    iframe
+      width: 100% !important
+      max-width: 100% !important
+
+  .hp-field
+    display: none !important
+
+  // Contenedor Especial Asíncrono de Tarjeta de Stripe
+  .stripe-embedded-box
+    margin: 20px 0
+    padding: 20px
+    background: lighten($bg-light, 2%)
+    border: 1px dashed $primary-color
+    border-radius: $border-radius
+    
+    h4
+      margin: 0 0 15px 0
+      color: $primary-color
+      font-size: 16px
+
+  // Banderas de Alertas y Errores
+  .error-banner
+    background: #fdf2f2
+    color: #b91c1c
+    padding: 12px
+    border-radius: 4px
+    border: 1px solid #fca5a5
+    margin-top: 15px
+    font-size: 13.5px
+    text-align: center
+
+  // Botones y Elementos de Navegación
+  .btn-submit
+    width: 100%
+    background: $primary-color
+    color: #ffffff
+    padding: 14px
+    border: none
+    border-radius: 4px
+    font-size: 16px
+    font-weight: bold
+    cursor: pointer
+    transition: background 0.2s
+
+    &:hover
+      background: $primary-hover
+      
+    &:disabled
+      background: #cccccc
+      cursor: not-allowed
+
+    &.btn-pay-now
+      background: $success-color
+      &:hover
+        background: darken($success-color, 8%)
+
+  // Tablas de Datos Bancarios (Wire/Zelle parciales)
+  .data-payment-table
+    width: 100%
+    border-collapse: collapse
+    margin: 20px 0
+    
+    td
+      padding: 12px
+      border-bottom: 1px solid $border-color
+      font-size: 14px
+      
+      &:first-child
+        font-weight: 600
+        color: $text-muted
+        width: 40%
+        
+    .highlight-reference
+      color: #d9534f
+      font-weight: bold
+
+  .address-grid
+    display: grid
+    grid-template-columns: 1fr 1fr
+    gap: 20px
+    margin-top: 20px
+    font-size: 13px
+    color: #555
+    line-height: 1.4
+  .center-back-link
+    text-align: center
+    margin: -20px 0 20px
+  .btn-return
+    display: inline-block
+    background: $primary-color
+    color: #FFFFFF
+    text-decoration: none
+    font-weight: 600
+    padding: 7px 15px
+    border-radius: 10px
+
+.pdf-download-container
+  margin: 25px 0
+  text-align: center
+
+  .btn-pdf-download
+    display: inline-block
+    padding: 12px 24px
+    background: lighten($bg-light, 1%)
+    border: 1px solid $primary-color
+    color: $primary-color
+    border-radius: $border-radius
+    font-weight: 600
+    font-size: 14.5px
+    text-decoration: none
+    transition: all 0.2s ease-in-out
+
+    &:hover
+      background: $primary-color
+      color: #ffffff
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05)
+
+// Contenedor modular de la terminal de tarjeta inyectada
+.payment-terminal-container
+  margin: 24px 0
+  padding: 24px
+  border: 1px solid $border-color
+  border-radius: $border-radius
+  background: #ffffff
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05)
+  width: 100%
+  box-sizing: border-box
+
+  &__title
+    margin: 0 0 18px 0
+    color: $text-dark
+    font-size: 15px
+    font-weight: 600
+    letter-spacing: -0.01em
+
+// Rejilla de 3 columnas inferiores (Expiración, CVV, Código Postal)
+.payment-terminal-grid
+  display: grid
+  grid-template-columns: 38fr 28fr 34fr
+  gap: 12px
+  width: 100%
+  box-sizing: border-box
+
+// Estilos de los hosted fields de la pasarela
+.clover-custom-input
+  width: 100%
+  height: 44px
+  padding: 12px 14px
+  border: 1px solid darken($border-color, 5%)
+  border-radius: 4px
+  background: #ffffff
+  box-sizing: border-box
+  transition: all 0.15s ease-in-out
+
+  &.is-focused
+    border-color: $success-color
+    box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.15)¨
+
+.zelle-qr-wrapper
+  display: flex
+  justify-content: center
+  align-items: center
+  margin: 24px 0
+  width: 100%
+  box-sizing: border-box
+
+  &__img
+    max-width: 240px
+    width: 100%
+    height: auto
+    padding: 12px
+    background: #ffffff
+    border: 1px solid $border-color
+    border-radius: 8px
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05)
+
+#stripe-card-element
+  background-color: #ffffff
+  border: 1px solid #cbd5e1
+  border-radius: 6px
+  padding: 0 16px
+  margin-top: 16px
+  box-sizing: border-box
+  transition: border-color 0.2s ease, box-shadow 0.2s ease
+  width: 100%
+
+// Ajustes Responsivos para móviles
+@media (max-width: 768px)
+  .payment-center-container 
+    .payment-grid-layout
+      grid-template-columns: 1fr
+    .form-row
+      grid-template-columns: 1fr
+    .address-grid
+      grid-template-columns: 1fr
+
+@page
+  size: A4 portrait
+  margin: 12mm
+
+@media print
+  html, body
+    background: #ffffff !important
+    -webkit-print-color-adjust: exact
+    print-color-adjust: exact
+
+  body.payment-center-printing
+    margin: 0 !important
+    padding: 0 !important
+
+    header, footer, nav, aside
+      display: none !important
+
+    .brand-header,
+    .center-back-link,
+    .pdf-download-container,
+    .btn-return,
+    .btn-submit,
+    .captcha-container,
+    .routing-selectors,
+    .legal-checkbox-container,
+    .payment-summary-card,
+    .info-section,
+    .checkout-section form,
+    .payment-terminal-container,
+    .site-header,
+    .site-footer,
+    .main-navigation,
+    .widget,
+    input,
+    select,
+    textarea,
+    button
+      display: none !important
+
+  body.payment-center-printing *
+    visibility: hidden !important
+
+  body.payment-center-printing .payment-center__instructions-container,
+  body.payment-center-printing .payment-center__instructions-container *
+    visibility: visible !important
+
+  body.payment-center-printing .payment-center-container
+    width: 100% !important
+    margin: 0 !important
+    padding: 0 !important
+    max-width: none !important
+
+  body.payment-center-printing .payment-grid-layout
+    display: block !important
+    width: 100% !important
+    margin: 0 !important
+    padding: 0 !important
+
+  body.payment-center-printing .payment-center__instructions-container
+    position: absolute !important
+    left: 0 !important
+    top: 0 !important
+    width: 100% !important
+    max-width: 100% !important
+    margin: 0 !important
+    padding: 0 !important
+    overflow: visible !important
+
+  body.payment-center-printing .payment-center__instructions-container,
+  body.payment-center-printing .payment-center__instructions-container p,
+  body.payment-center-printing .payment-center__instructions-container h1,
+  body.payment-center-printing .payment-center__instructions-container h2,
+  body.payment-center-printing .payment-center__instructions-container h3,
+  body.payment-center-printing .payment-center__instructions-container h4,
+  body.payment-center-printing .payment-center__instructions-container table,
+  body.payment-center-printing .payment-center__instructions-container td,
+  body.payment-center-printing .payment-center__instructions-container th,
+  body.payment-center-printing .payment-center__instructions-container img
+    -webkit-print-color-adjust: exact
+    print-color-adjust: exact
+
+  body.payment-center-printing p,
+  body.payment-center-printing h1,
+  body.payment-center-printing h2,
+  body.payment-center-printing h3,
+  body.payment-center-printing h4,
+  body.payment-center-printing table,
+  body.payment-center-printing tr,
+  body.payment-center-printing img,
+  body.payment-center-printing .payment-center__qr,
+  body.payment-center-printing .payment-center__qr-wrapper
+    break-inside: avoid !important
+    page-break-inside: avoid !important
+
+  body.payment-center-printing .payment-center__instructions-container img,
+  body.payment-center-printing .payment-center__qr
+    max-width: 100% !important
+    height: auto !important

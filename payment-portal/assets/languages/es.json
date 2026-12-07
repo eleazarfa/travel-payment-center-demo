@@ -1,0 +1,125 @@
+{
+    "payment_center": {
+        "hub": {
+            "title": "<h2 class='payment-center__title'>Portal de Pagos Seguro</h2>",
+            "content": "<p class='payment-center__text'>Bienvenido al portal de pagos seguro de TravelPay Demo. Puedes utilizar esta página para realizar el depósito de tu viaje, el pago del saldo final, pagos en cuotas o servicios de viaje adicionales.</p><p class='payment-center__text'>Antes de enviar tu pago, confirma que has revisado tu itinerario, el monto del pago y el Contrato del Cliente. Tu Contrato de Cliente incluye nuestras políticas de pago y cancelación, recomendaciones de seguro de viaje y nuestras responsabilidades como tu agente de reservaciones.</p><h3 class='payment-center__subtitle'>Opciones de Pago</h3><h4 class='payment-center__method-caption'>Pagos con Tarjeta de Crédito</h4><p class='payment-center__text'>Los pagos con tarjeta de crédito se procesan de forma segura a través de nuestra pasarela de pago en línea. Los datos de su tarjeta están encriptados y no se almacenan en nuestro sitio web. Los pagos con tarjeta de crédito incluyen un recargo del <strong>%s</strong> por procesamiento. Ingrese el monto exacto proporcionado por su coordinador de viajes.</p><h4 class='payment-center__method-caption'>ACH, Transferencia Bancaria, Zelle o Depósito Bancario</h4><p class='payment-center__text'>Si desea evitar la tarifa de procesamiento de tarjeta de crédito, puede optar por pagar mediante ACH, transferencia bancaria, Zelle o depósito bancario. Este portal lo dirigirá a las instrucciones de pago seguro correspondientes.</p><h4 class='payment-center__method-caption'>Compre Ahora, Pague Después</h4><p class='payment-center__text'>Las opciones de Compre Ahora, Pague Después, tales como Affirm o Klarna, pueden estar disponibles para pagos calificados cuando el procesador de pagos las admita.</p><h4 class='payment-center__method-caption'>Seguro de Viaje</h4><p class='payment-center__text'>Recomendamos encarecidamente proteger tu viaje con un seguro de viaje. Muchas pólizas pueden ayudar a proteger tanto tu inversión de viaje como tus gastos médicos de emergencia mientras viajas fuera de tu país de origen. Por favor, consulta a tu coordinador de viajes si deseas una cotización.</p><p class='payment-center__text payment-center__text--accent'>Al proceder, reconoces que has revisado tu itinerario y aceptas los términos de pago y cancelación de tu Contrato de Cliente.</p>",
+            "enter_details_title": "<h3 class='payment-center__subtitle'>Ingresa los Detalles de Pago</h3>",
+            "enter_details_subtitle": "<p class='payment-center__text'>Por favor, ingresa tu información de pago exactamente como fue proporcionada por tu coordinador de viajes.</p>",
+            "checkbox_confirm": "<span>Confirmo que he revisado mi itinerario, el monto del pago y el Contrato del Cliente antes de enviar el pago.</span>",
+            "btn_proceed": "Proceder al Pago",
+            "brand_title": "Centro de Pagos TravelPay",
+            "brand_subtitle": "Agencia de Viajes Demo – Pasarela de Pago Segura",
+            "policy_notice": "<strong>Aviso:</strong> Por favor revise nuestro <a href='/payments/client-agreement/' target='_blank' class='policy-notice-link'>Contrato de Cliente, Políticas de Pago y Políticas de Cancelación</a> antes de enviar su pago.",
+            "select_option_fallback": "Seleccione una opción...",
+            "select_method_fallback": "Seleccione un método...",
+            "summary_title": "Resumen de Pago",
+            "summary_applied": "Monto aplicado al viaje:",
+            "summary_fee": "Recargo:",
+            "summary_total": "Total a Cobrar:",
+            "fee_card_label": "Recargo de Tarjeta de Crédito — %rate%%:",
+            "fee_debit_label": "Tarifa de Tarjeta de Débito — %rate%%:",
+            "fee_bnpl_label": "Recargo de Pago a Plazos — %rate%%:",
+            "fee_default_label": "Tarifa de pago:",
+            "btn_bnpl_amount": "Continuar con Pago a Plazos — ",
+            "btn_proceed_wallet": "Inicializar Sesión de Billetera — ",
+            "btn_proceed_amount": "Proceder al Pago — ",
+            "btn_return": "Volver al Centro de Pagos",
+            "btn_download_pdf": "Descargar PDF"
+        },
+        "debit": {
+            "terminal_title": "Terminal Seguro de Tarjeta Débito"
+        },
+        "payment_workflow": {
+            "initializing": "<p class='payment-center__text'>Inicializando conexión segura...</p>",
+            "processing": "<p class='payment-center__text'>Procesando transacción segura.</p>",
+            "authorize_title": "<h3 class='payment-center__subtitle'>Autorizar Transacción</h3>",
+            "btn_pay_now": "Autorizar & Pagar Ahora",
+            "terminal_title": "Terminal de Tarjeta Segura",
+            "wallet_title": "Terminal de Pago Express (Apple Pay / Google Pay)",
+            "bnpl_title": "Terminal de Cuotas (Klarna / Affirm)",
+            "wallet_selection_error": "Por favor selecciona uno de los botones de pago con billetera arriba.",
+            "waiting_bnpl": "<p class='payment-center__text'>Esperando autorización en una nueva ventana... Completa el proceso en la pestaña de Klarna/Affirm.</p>",
+            "payment_request_label": "Pago de Viaje — TravelPay Demo",
+            "thank_you": {
+                "title": "<h2 class='payment-center__title'>¡Gracias por tu Pago!</h2>",
+                "subtitle": "<p class='payment-center__text'>Tu información de pago ha sido enviada de forma segura.</p>",
+                "content": "<p class='payment-center__text'>Nuestro equipo revisará los detalles del pago y lo vinculará con tu itinerario. Una vez verificado y recibido, continuaremos confirmando tus reservaciones y te enviaremos la confirmación oficial por correo electrónico.</p><h3 class='payment-center__subtitle'>¿Qué Pasa Ahora?</h3><ul class='payment-center__list-steps'><li class='payment-center__step-item'><strong>Revisión del Pago:</strong> Verificaremos los detalles de tu pago, el método de pago y el número de itinerario.</li><li class='payment-center__step-item'><strong>Confirmación de Reservaciones:</strong> Una vez verificado el pago, nuestro equipo continuará confirmando los hoteles, tours, traslados y servicios de viaje incluidos en tu itinerario.</li><li class='payment-center__step-item'><strong>Detalles Finales del Viaje:</strong> En aproximadamente una semana, recibirás un correo con tus números de confirmación de hospedaje y detalles importantes. Si tu fecha de llegada está cerca, te enviaremos el itinerario final con las horas de recogida tan pronto como la logística sea confirmada y verificada con los proveedores.</li></ul><h3 class='payment-center__subtitle'>Recordatorio Importante</h3><p class='payment-center__text'>Si aún no has completado tu Cuestionario del Cliente (Client Questionnaire) o firmado tu Contrato de Cliente, por favor hazlo lo antes posible para poder finalizar tu reservación.</p><h3 class='payment-center__subtitle'>¿Preguntas?</h3><p class='payment-center__text'>Por favor, contacta a tu coordinador de viajes o llámanos al <strong>1-800-555-0100</strong>.</p><p class='payment-center__text payment-center__text--signature'>¡Buen viaje!<br>El equipo de TravelPay Demo</p><h3 class='payment-center__subtitle-refer'>¿Conoces a alguien más que sueñe con viajar?</h3><p class='payment-center__text'>Nos encantaría ayudar a tus amigos o familiares a planificar unas vacaciones inolvidables al paraíso.</p>",
+                "btn_refer": "Recomendar a un Amigo"
+            },
+            "title": "<h2 class='payment-center__title'>Conectando con la Pasarela Segura</h2>",
+            "error_init": "Error al inicializar la sesión de pago. Por favor, reintenta."
+        },
+        "fields": {
+            "name": "Nombre Completo",
+            "first_name": "Nombre",
+            "last_name": "Apellido",
+            "email": "Correo Electrónico",
+            "phone": "Número de Teléfono",
+            "itinerary": "Número de Itinerario",
+            "amount": "Monto a Pagar — USD",
+            "payment_type_title": "Tipo de Pago",
+            "payment_type_deposit": "Depósito del Viaje",
+            "payment_type_balance": "Saldo Final",
+            "payment_type_services": "Servicios Adicionales / Agregados al Viaje",
+            "payment_method_title": "Método de Pago",
+            "payment_method_ach": "Transferencia ACH",
+            "payment_method_ach_bank": "Transferencia ACH",
+            "payment_method_wire_bank": "Transferencia Bancaria o Depósito",
+            "payment_method_zelle": "Zelle",
+            "payment_method_card": "Tarjeta de Crédito",
+            "payment_method_debit": "Tarjeta de Débito",
+            "payment_method_wallets": "Apple Pay, Google Pay o Link",
+            "payment_method_bnpl": "Financiamiento Mensual - Affirm o Klarna",
+            "cardholder_name": "Nombre del Titular *",
+            "card_number": "Número de Tarjeta *",
+            "expiration_date": "Fecha de Expiración *",
+            "cvv": "CVC / CVV *",
+            "zip_code": "Código Postal *",
+            "billing_address": "Dirección de Facturación *"
+        },
+        "api": {
+            "invalid_amount": "El monto debe ser mayor que cero.",
+            "missing_key": "No se encontró la clave de la pasarela de pago.",
+            "missing_card_token": "Falta el token de tarjeta o el monto de la transacción.",
+            "invalid_payload": "Faltan parámetros del token de pago.",
+            "transaction_declined": "La transacción fue rechazada.",
+            "card_verification_failed": "La verificación de la tarjeta falló.",
+            "secure_card_token_error": "No se pudo generar un token seguro de la tarjeta.",
+            "server_connectivity_error": "Error de conectividad con el servidor.",
+            "tokenization_error": "No se pudo generar el token de la tarjeta. Por favor revisa los datos ingresados.",
+            "sdk_load_error": "No se pudo cargar el terminal seguro de pagos. Por favor revisa tu conexión.",
+            "connection_init_error": "No se pudo inicializar la sesión segura de pago.",
+            "complete_fields": "Por favor completa todos los campos requeridos de la tarjeta.",
+            "activation_mismatch": "La activación del pago no coincide.",
+            "connection_error": "Error al conectar con el servicio de pagos.",
+            "session_error": "No se pudo establecer una sesión segura de pago.",
+            "security_core_error": "No se pudieron cargar los elementos seguros de pago.",
+            "payment_order_failed": "No se pudo generar la orden de pago.",
+            "payment_session_failed": "No se pudo inicializar la sesión de pago.",
+            "declined": "La transacción fue rechazada.",
+            "payment_declined": "Pago rechazado.",
+            "turnstile_not_configured": "La validación de seguridad no está configurada.",
+            "turnstile_required": "Complete el desafío de seguridad antes de enviar.",
+            "turnstile_expired": "La validación de seguridad expiró. Complétela de nuevo para continuar.",
+            "turnstile_failed": "La validación de seguridad falló. Inténtelo nuevamente.",
+            "debit_credit_not_allowed": "Esta tarjeta es de crédito. Regresa y selecciona el método de pago Tarjeta de Crédito.",
+            "debit_invalid_funding": "Solo se aceptan tarjetas de débito para esta opción de pago.",
+            "debit_payment_not_completed": "El pago con débito no pudo completarse."
+        },
+        "agreement": {
+            "title": "<h3 class='payment-center__title'>Contrato del Cliente, Políticas de Pago y Cancelación</h3>",
+            "content": "<p class='payment-center__text'>Antes de enviar tu pago, revisa tu itinerario, el monto del pago y el Contrato del Cliente. Tu Contrato explica nuestros términos de pago, políticas de cancelación, recomendación de seguro de viaje, responsabilidades del viajero y nuestro rol como tu agente de reservaciones. El Contrato de Cliente completo está disponible a continuación en formato PDF.</p><h4 class='payment-center__heading-four'>Términos de Pago Importantes</h4><p class='payment-center__text'>Se requiere un depósito no reembolsable para asegurar tu reservación. Los saldos finales vencen de acuerdo con el calendario de pagos proporcionado por tu coordinador de viajes. El hecho de no realizar los pagos a tiempo puede resultar en la cancelación, pérdida de reservaciones, cargos por retraso o eliminación de descuentos.</p><h4 class='payment-center__heading-four'>Pagos con Tarjeta de Crédito y Transferencia Bancaria</h4><p class='payment-center__text'>Los pagos con tarjeta de crédito se procesan de forma segura e incluyen una tarifa de procesamiento del 3.5%. Los pagos por ACH, transferencia bancaria, Zelle o depósito bancario pueden permitirle evitar la tarifa de procesamiento de la tarjeta de crédito.</p><h4 class='payment-center__heading-four'>Cambios y Cancelaciones</h4><p class='payment-center__text'>Cualquier cambio o cancelación debe solicitarse por escrito. Los cargos por cancelación varían según la proximidad de la cancelación a la fecha del viaje y también pueden incluir depósitos no reembolsables o cargos de proveedores.</p><h4 class='payment-center__heading-four'>Seguro de Viaje</h4><p class='payment-center__text'>Recomendamos encarecidamente un seguro de viaje para ayudar a proteger su inversión y brindar cobertura para ciertos eventos inesperados, incluida la cancelación del viaje, interrupción del viaje, retraso del viaje, asistencia médica de emergencia, transportación y equipaje retrasado o perdido.</p><h4 class='payment-center__heading-four'>Responsabilidad del Viajero</h4><p class='payment-center__text'>Los viajeros son responsables de revisar su itinerario, confirmar que los hoteles, tipos de habitaciones, tours y actividades satisfagan sus necesidades, y asegurarse de contar con pasaportes válidos, visas, documentos de viaje y requisitos de salud antes del viaje.</p><h4 class='payment-center__heading-four'>Reconocimiento</h4><p class='payment-center__text'>Al enviar el pago, usted reconoce que ha revisado su itinerario, el monto del pago y el Contrato del Cliente, incluidas las políticas de pago y cancelación.</p>",
+            "link_text": "<span>Ver / Descargar el PDF Completo del Contrato del Cliente</span>"
+        },
+        "instructions": {
+            "zelle": {
+                "title": "<h2 class='payment-center__title'>Instrucciones de Pago con Zelle</h2>",
+                "content": "<p class='payment-center__text'>Gracias por elegir pagar mediante Zelle. Zelle es una forma conveniente de enviar pagos directamente desde muchas cuentas bancarias de EE. UU. y puede ayudarte a evitar el cargo por procesamiento de tarjeta de crédito del 3.5%.</p><div class='payment-center__alert'><p class='payment-center__alert-text'>Por favor, utiliza las instrucciones a continuación únicamente para pagos a <strong>TravelPay Demo LLC</strong>. Si recibes algún correo electrónico, mensaje de texto o llamada por separado solicitando instrucciones de pago diferentes, comunícate con tu coordinador de viajes o llámanos directamente al 1-800-555-0100 antes de realizar el pago.</p></div><h3 class='payment-center__subtitle'>Antes de Enviar el Pago</h3><p class='payment-center__text'>Por favor, confirma que has revisado:</p><ul class='payment-center__list'><li class='payment-center__list-item'>Tu itinerario personalizado</li><li class='payment-center__list-item'>El monto de tu pago</li><li class='payment-center__list-item'>Tu Contrato de Cliente</li><li class='payment-center__list-item'>Nuestras políticas de pago y cancelación</li></ul><p class='payment-center__text'>Por favor, incluye tu <strong>nombre y número de itinerario</strong> con tu pago siempre que sea posible para que podamos asociarlo correctamente.</p><h3 class='payment-center__subtitle'>Enviar Pago por Zelle</h3><p class='payment-center__text'>Puedes enviar tu pago de Zelle utilizando la siguiente información:</p><ul class='payment-center__list-data'><li class='payment-center__data-item'><strong>Correo electrónico de Zelle:</strong> payments@example.com</li><li class='payment-center__data-item'><strong>Nombre del Destinatario / Empresa:</strong> TravelPay Demo LLC</li><li class='payment-center__data-item'><strong>Referencia / Memo:</strong> Tu Nombre — Itinerary #[Tu Número de Itinerario]</li><li class='payment-center__data-item'><strong>Ejemplo de Memo:</strong> Smith Family — Itinerary #12345</li></ul><p class='payment-center__text payment-center__text--caption'>Nota: Nuestra cuenta de Zelle es una cuenta comercial registrada bajo TravelPay Demo LLC, por lo que es posible que no se te solicite un nombre y apellido al enviar el pago.</p><h3 class='payment-center__subtitle'>Escanear para Pagar con Zelle</h3><p class='payment-center__text'>También puedes escanear el código QR desde tu aplicación bancaria si tu banco admite pagos con código QR de Zelle. Antes de enviar el pago, confirma que el destinatario se muestra como TravelPay Demo LLC / payments@example.com. Nuestra cuenta está registrada como cuenta comercial, no bajo un nombre individual.</p><h3 class='payment-center__subtitle'>Notas Importantes</h3><p class='payment-center__text'>Muchos bancos tienen límites diarios o semanales de Zelle. Si el monto de tu pago supera el límite de tu banco, es posible que debas enviar el pago durante varios días o elegir una transferencia ACH / bancaria en su lugar. Los pagos de Zelle generalmente se reciben rápidamente, pero la disponibilidad y el tiempo dependen de tu banco. Por favor, no envíes pagos a un nombre personal o cuenta personal. Los pagos solo deben enviarse a TravelPay Demo LLC.</p><h3 class='payment-center__subtitle'>Después de Enviar el Pago</h3><p class='payment-center__text'>Después de enviar tu pago, notifica a tu coordinador de viajes e incluye:</p><ul class='payment-center__list'><li class='payment-center__list-item'>Nombre en el pago</li><li class='payment-center__list-item'>Monto del pago</li><li class='payment-center__list-item'>Fecha de envío</li><li class='payment-center__list-item'>Número de itinerario</li><li class='payment-center__list-item'>Número de confirmación o captura de pantalla, si está disponible</li></ul><p class='payment-center__text'>Una vez verificado el pago, nuestro equipo confirmará oficialmente tus reservaciones y enviará los detalles finales.</p><h3 class='payment-center__subtitle'>Recordatorio de Seguridad</h3><p class='payment-center__text'>TravelPay Demo LLC nunca le pedirá que envíe un pago a una cuenta personal de Zelle. Si recibe un correo electrónico, mensaje de texto o llamada telefónica solicitando que use instrucciones de pago diferentes, verifique directamente con su coordinador de viajes o llame a nuestro número oficial antes de enviar fondos.</p>"
+            },
+            "ach_wire": {
+                "title": "<h2 class='payment-center__title'>Instrucciones de ACH, Transferencia Bancaria y Depósito Bancario</h2>",
+                "content": "<p class='payment-center__text'>Gracias por elegir pagar mediante ACH, transferencia bancaria o depósito bancario. Estos métodos de pago te permiten evitar el cargo por procesamiento de tarjeta de crédito del 3.5%.</p><div class='payment-center__alert'><p class='payment-center__alert-text'>Por favor, utiliza las instrucciones a continuación únicamente para pagos a <strong>TravelPay Demo LLC</strong>. Si recibes algún correo electrónico, mensaje de texto o llamada por separado solicitando información bancaria diferente, comunícate con tu coordinador de viajes o llámanos directamente al 1-800-555-0100 antes de enviar los fondos.</p></div><h3 class='payment-center__subtitle'>Antes de Enviar el Pago</h3><p class='payment-center__text'>Por favor, confirma que has revisado:</p><ul class='payment-center__list'><li class='payment-center__list-item'>Tu itinerario personalizado</li><li class='payment-center__list-item'>El monto de tu pago</li><li class='payment-center__list-item'>Tu Contrato de Cliente</li><li class='payment-center__list-item'>Nuestras políticas de pago y cancelación</li></ul><p class='payment-center__text'>Por favor, incluye tu <strong>nombre y número de itinerario</strong> con tu pago siempre que sea posible para vincular el movimiento correctamente.</p><h3 class='payment-center__subtitle'>ACH o Transferencia Bancaria</h3><p class='payment-center__text'>Por favor, utiliza la siguiente información bancaria para pagos ACH o transferencias:</p><h4 class='payment-center__heading-four'>Información Bancaria</h4><ul class='payment-center__list-data'><li class='payment-center__data-item'><strong>Banco Beneficiario:</strong> Example National Bank</li><li class='payment-center__data-item'><strong>Número de Ruta ABA — Transferencias Cablegráficas (Wires):</strong> 000000000</li><li class='payment-center__data-item'><strong>Número de Ruta ABA — Transferencias ACH:</strong> 111111111</li><li class='payment-center__data-item'><strong>Código SWIFT:</strong> DEMOUS00</li><li class='payment-center__data-item'><strong>Beneficiario:</strong> TravelPay Demo LLC</li><li class='payment-center__data-item'><strong>Número de Cuenta:</strong> 0000000000</li><li class='payment-center__data-item'><strong>Referencia / Memo:</strong> Tu Nombre — Itinerary #[Tu Número de Itinerario]</li></ul><h4 class='payment-center__heading-four'>Dirección del Banco</h4><p class='payment-center__text'>Example National Bank<br>100 Sample Street<br>Anytown, ST 00000<br>United States<br>Tel: 555-0101</p><h4 class='payment-center__heading-four'>Dirección del Beneficiario</h4><p class='payment-center__text'>TravelPay Demo LLC<br>200 Demo Avenue, Suite 1<br>Anytown, ST 00000<br>United States<br>Tel: 1-800-555-0100</p><h4 class='payment-center__heading-four'>Notas Importantes</h4><p class='payment-center__text'>Para transferencias domésticas en EE. UU., asegúrate de usar el número de ruta correcto para ACH o Wire, ya que suelen ser diferentes. Para transferencias internacionales, tu banco puede solicitar el código SWIFT. Si tu banco requiere 11 caracteres, añadirá tres equis al final del código SWIFT (Ejemplo: <strong>DEMOUS00XXX</strong>).</p><h3 class='payment-center__subtitle'>Depósito Bancario</h3><p class='payment-center__text'>Si tienes una sucursal de Example National Bank cercana, puedes realizar un depósito bancario directamente en nuestra cuenta comercial utilizando la información de arriba. Solicita al banco que incluya tu nombre y número de itinerario en la referencia del depósito si es posible.</p><h3 class='payment-center__subtitle'>Después de Enviar el Pago</h3><p class='payment-center__text'>Después de enviar tu pago, notifica a tu coordinador de viajes e incluye:</p><ul class='payment-center__list'><li class='payment-center__list-item'>Nombre en el pago</li><li class='payment-center__list-item'>Monto del pago</li><li class='payment-center__list-item'>Método de pago</li><li class='payment-center__list-item'>Fecha de envío</li><li class='payment-center__list-item'>Número de itinerario</li><li class='payment-center__list-item'>Número de confirmación o recibo, si está disponible</li></ul><p class='payment-center__text'>Las transferencias ACH y bancarias nacionales pueden tardar de 1 a 2 días hábiles en llegar; las internacionales pueden demorar más según el banco emisor. Una vez recibido y verificado, nuestro equipo confirmará formalmente tus reservaciones y enviará los detalles finales.</p><h3 class='payment-center__subtitle'>Recordatorio de Seguridad</h3><p class='payment-center__text'>TravelPay Demo LLC nunca le pedirá que envíe un pago a una cuenta bancaria personal. Si recibe un correo electrónico, mensaje de texto o llamada telefónica solicitando que use instrucciones de pago diferentes, verifique directamente con su coordinador de viajes o llame a nuestro número oficial antes de enviar fondos.</p>"
+            }
+        }
+    }
+}

@@ -1,0 +1,123 @@
+{
+    "payment_center": {
+        "hub": {
+            "title": "<h2 class='payment-center__title'>Secure Payment Portal</h2>",
+            "content": "<p class='payment-center__text'>Welcome to the TravelPay Demo secure payment portal. You may use this page to make a trip deposit, final balance payment, installment payment, or payment for additional travel services.</p><p class='payment-center__text'>Before submitting payment, please confirm that you have reviewed your itinerary, payment amount, and Client Agreement. Your Client Agreement includes our payment and cancellation policies, travel insurance recommendation, and our responsibilities as your booking agent.</p><h3 class='payment-center__subtitle'>Payment Options</h3><h4 class='payment-center__method-caption'>Credit Card Payments</h4><p class='payment-center__text'>Credit card payments are processed securely through our online payment gateway. Your card details are encrypted and are not stored on our website. Credit card payments include a <strong>%s</strong> processing fee. Please enter the exact payment amount provided by your travel coordinator.</p><h4 class='payment-center__method-caption'>ACH, Wire Transfer, Zelle, or Bank Deposit</h4><p class='payment-center__text'>If you would like to avoid the credit card processing fee, you may choose to pay by ACH, wire transfer, Zelle, or bank deposit. This portal will direct you to the appropriate secure payment instructions.</p><h4 class='payment-center__method-caption'>Buy Now, Pay Later</h4><p class='payment-center__text'>Buy Now, Pay Later options such as Affirm or Klarna may be available for qualifying payments when supported by the payment processor.</p><h4 class='payment-center__method-caption'>Travel Insurance</h4><p class='payment-center__text'>We strongly recommend protecting your trip with travel insurance. Many policies may help protect both your travel investment and emergency medical expenses while traveling outside your home country. Please ask your travel coordinator if you would like a quote.</p><p class='payment-center__text payment-center__text--accent'>By proceeding, you acknowledge that you have reviewed your itinerary and agree to the payment and cancellation terms outlined in your Client Agreement.</p>",
+            "enter_details_title": "<h3 class='payment-center__subtitle'>Enter Payment Details</h3>",
+            "enter_details_subtitle": "<p class='payment-center__text'>Please enter your payment information exactly as provided by your travel coordinator.</p>",
+            "checkbox_confirm": "<span>I confirm that I have reviewed my itinerary, payment amount, and Client Agreement before submitting payment.</span>",
+            "btn_proceed": "Proceed to Payment",
+            "brand_title": "TravelPay Payment Center",
+            "brand_subtitle": "Demo Travel Agency – Secure Payment Gateway",
+            "policy_notice": "<strong>Notice:</strong> Please review our <a href='/payments/client-agreement/' target='_blank' class='policy-notice-link'>Client Agreement, Payment Policies, and Cancellation Policies</a> before submitting payment.",
+            "select_option_fallback": "Select option...",
+            "select_method_fallback": "Select method...",
+            "summary_title": "Payment Summary",
+            "summary_applied": "Amount applied toward trip:",
+            "summary_fee": "Surcharge:",
+            "summary_total": "Total Payment:",
+            "fee_card_label": "Credit Card Surcharge — %rate%%:",
+            "fee_debit_label": "Debit Card Fee — %rate%%:",
+            "fee_bnpl_label": "Pay Over Time Fee — %rate%%:",
+            "fee_default_label": "Payment fee:",
+            "btn_bnpl_amount": "Continue with Pay Over Time — ",
+            "btn_proceed_wallet": "Initialize Wallet Session — ",
+            "btn_proceed_amount": "Proceed to Payment — ",
+            "btn_return": "Return to Payment Center",
+            "btn_download_pdf": "Download PDF"
+        },
+        "debit": {
+            "terminal_title": "Secure Debit Card Terminal"
+        },
+        "payment_workflow": {
+            "initializing": "<p class='payment-center__text'>Initializing secure connection...</p>",
+            "processing": "<p class='payment-center__text'>Processing secure transaction.</p>",
+            "authorize_title": "<h3 class='payment-center__subtitle'>Authorize Transaction</h3>",
+            "btn_pay_now": "Authorize & Pay Now",
+            "terminal_title": "Secure Card Terminal",
+            "wallet_title": "Express Wallet Connection (Apple Pay / Google Pay)",
+            "bnpl_title": "Installments Terminal (Klarna / Affirm)",
+            "wallet_selection_error": "Please select one of the payment wallet buttons above.",
+            "waiting_bnpl": "<p class='payment-center__text'>Waiting for authorization in a new window... Complete the process in the Klarna/Affirm tab.</p>",
+            "payment_request_label": "Trip Payment — TravelPay Demo",
+            "thank_you": {
+                "title": "<h2 class='payment-center__title'>Thank You for Your Payment</h2>",
+                "subtitle": "<p class='payment-center__text'>Your payment information has been securely submitted.</p>",
+                "content": "<p class='payment-center__text'>Our team will review the payment details and match your payment to your itinerary. Once your payment has been received and verified, we will continue confirming your reservations and send your official confirmation details by email.</p><h3 class='payment-center__subtitle'>What Happens Next?</h3><ul class='payment-center__list-steps'><li class='payment-center__step-item'><strong>Payment Review:</strong> We will verify your payment amount, payment method, and itinerary number.</li><li class='payment-center__step-item'><strong>Reservation Confirmation:</strong> Once your payment is verified, our team will continue confirming the applicable hotels, tours, transfers, and travel services included in your itinerary.</li><li class='payment-center__step-item'><strong>Final Travel Details:</strong> Within about one week, you will receive an email with your lodging confirmation numbers and important trip details. If your arrival date is coming up soon, we will send your final itinerary with pickup times as soon as all logistics have been confirmed and triple-checked with our providers.</li></ul><h3 class='payment-center__subtitle'>Important Reminder</h3><p class='payment-center__text'>If you have not already completed your Client Questionnaire or signed your Client Agreement, please do so as soon as possible so we can finalize your reservation.</p><h3 class='payment-center__subtitle'>Questions?</h3><p class='payment-center__text'>Please contact your travel coordinator or call us at <strong>1-800-555-0100</strong>.</p><p class='payment-center__text payment-center__text--signature'>Safe travels,<br>The TravelPay Demo Team</p><h3 class='payment-center__subtitle-refer'>Know Someone Else Dreaming of a Trip?</h3><p class='payment-center__text'>We would love to help your friends or family plan an unforgettable vacation.</p>",
+                "btn_refer": "Refer a Friend"
+            }
+        },
+        "fields": {
+            "name": "Full Name",
+            "first_name": "First Name",
+            "last_name": "Last Name",
+            "email": "Email Address",
+            "phone": "Phone Number",
+            "itinerary": "Itinerary Number",
+            "amount": "Amount to Pay — USD",
+            "payment_type_title": "Type of Payment",
+            "payment_type_deposit": "Trip Deposit",
+            "payment_type_balance": "Final Balance",
+            "payment_type_services": "Additional Services / Trip Add-On",
+            "payment_method_title": "Payment Method",
+            "payment_method_ach": "ACH Bank Transfer",
+            "payment_method_ach_bank": "ACH Bank Transfer",
+            "payment_method_wire_bank": "Wire Transfer or Bank Deposit",
+            "payment_method_zelle": "Zelle",
+            "payment_method_card": "Credit Card",
+            "payment_method_debit": "Debit Card",
+            "payment_method_wallets": "Apple Pay, Google Pay or Link",
+            "payment_method_bnpl": "Monthly Financing - Affirm or Klarna",
+            "cardholder_name": "Cardholder Name *",
+            "card_number": "Card Number *",
+            "expiration_date": "Expiration Date *",
+            "cvv": "CVC / CVV *",
+            "zip_code": "Zip Code *",
+            "billing_address": "Billing Address *"
+        },
+        "api": {
+            "invalid_amount": "Amount must be greater than zero.",
+            "missing_key": "Payment gateway key not found.",
+            "missing_card_token": "Missing card token or transaction amount.",
+            "invalid_payload": "Missing payment token parameters.",
+            "transaction_declined": "Transaction declined.",
+            "card_verification_failed": "Card verification failed.",
+            "secure_card_token_error": "Could not generate a secure card token.",
+            "server_connectivity_error": "Server connectivity error.",
+            "tokenization_error": "Card tokenization failed. Please check your card details.",
+            "sdk_load_error": "The secure card terminal could not be loaded. Please check your connection.",
+            "connection_init_error": "Could not initialize the secure payment session.",
+            "complete_fields": "Please complete all required card fields.",
+            "activation_mismatch": "Payment activation mismatch.",
+            "connection_error": "Error connecting to the payment service.",
+            "session_error": "Could not establish a secure payment session.",
+            "security_core_error": "The secure payment elements could not be loaded.",
+            "payment_order_failed": "Could not generate the payment order.",
+            "payment_session_failed": "Session initialization failed.",
+            "declined": "Transaction declined.",
+            "payment_declined": "Payment declined.",
+            "turnstile_not_configured": "Security validation is not configured.",
+            "turnstile_required": "Please complete the security challenge before submitting.",
+            "turnstile_expired": "Security validation expired. Please complete it again to continue.",
+            "turnstile_failed": "Security validation failed. Please try again.",
+            "debit_credit_not_allowed": "This card is credit. Please go back and select Credit Card payment method.",
+            "debit_invalid_funding": "Only debit cards are accepted for this payment option.",
+            "debit_payment_not_completed": "Debit payment could not be completed."
+        },
+        "agreement": {
+            "title": "<h3 class='payment-center__title'>Client Agreement, Payment & Cancellation Policies</h3>",
+            "content": "<p class='payment-center__text'>Before submitting payment, please review your itinerary, payment amount, and Client Agreement. Your Client Agreement explains our payment terms, cancellation policies, travel insurance recommendation, traveler responsibilities, and our role as your booking agent. The full Client Agreement is available below as a PDF.</p><h4 class='payment-center__heading-four'>Important Payment Terms</h4><p class='payment-center__text'>A non-refundable deposit is required to secure your reservation. Final balances are due according to the payment schedule provided by your travel coordinator. Failure to make payments on time may result in cancellation, loss of reservations, late fees, or removal of discounts.</p><h4 class='payment-center__heading-four'>Credit Card & Bank Transfer Payments</h4><p class='payment-center__text'>Credit card payments are processed securely and include a 3.5% processing fee. ACH, wire transfer, Zelle, or bank deposit payments may allow you to avoid the credit card processing fee.</p><h4 class='payment-center__heading-four'>Changes & Cancellations</h4><p class='payment-center__text'>Any changes or cancellations must be requested in writing. Cancellation fees vary based on how close the cancellation is to the travel date and may also include non-refundable deposits or supplier fees.</p><h4 class='payment-center__heading-four'>Travel Insurance</h4><p class='payment-center__text'>We strongly recommend travel insurance to help protect your travel investment and provide coverage for certain unexpected events, including trip cancellation, trip interruption, travel delay, emergency medical assistance, transportation, and delayed or lost baggage.</p><h4 class='payment-center__heading-four'>Traveler Responsibility</h4><p class='payment-center__text'>Travelers are responsible for reviewing their itinerary, confirming that hotels, room types, tours, and activities meet their needs, and ensuring they have proper passports, visas, travel documents, and health requirements before travel.</p><h4 class='payment-center__heading-four'>Acknowledgement</h4><p class='payment-center__text'>By submitting payment, you acknowledge that you have reviewed your itinerary, payment amount, and Client Agreement, including the payment and cancellation policies.</p>",
+            "link_text": "<span>View / Download Full Client Agreement PDF</span>"
+        },
+        "instructions": {
+            "zelle": {
+                "title": "<h2 class='payment-center__title'>Zelle Payment Instructions</h2>",
+                "content": "<p class='payment-center__text'>Thank you for choosing to pay by Zelle. Zelle is a convenient way to send payments directly from many U.S. bank accounts and may help you avoid the 3.5% credit card processing fee.</p><div class='payment-center__alert'><p class='payment-center__alert-text'>Please use the instructions below only for payments to <strong>TravelPay Demo LLC</strong>. If you receive any separate email requesting different payment instructions, please contact your travel coordinator or call us directly at 1-800-555-0100 before sending payment.</p></div><h3 class='payment-center__subtitle'>Before Sending Payment</h3><p class='payment-center__text'>Please confirm that you have reviewed:</p><ul class='payment-center__list'><li class='payment-center__list-item'>Your custom itinerary</li><li class='payment-center__list-item'>Your payment amount</li><li class='payment-center__list-item'>Your Client Agreement</li><li class='payment-center__list-item'>Our payment and cancellation policies</li></ul><p class='payment-center__text'>Please include your <strong>name and itinerary number</strong> with your payment whenever possible so we can match your payment correctly.</p><h3 class='payment-center__subtitle'>Send Payment by Zelle</h3><p class='payment-center__text'>You may send your Zelle payment using the information below:</p><ul class='payment-center__list-data'><li class='payment-center__data-item'><strong>Zelle Email:</strong> payments@example.com</li><li class='payment-center__data-item'><strong>Recipient / Business Name:</strong> TravelPay Demo LLC</li><li class='payment-center__data-item'><strong>Reference / Memo:</strong> Your Name — Itinerary #[Your Itinerary Number]</li><li class='payment-center__data-item'><strong>Example Memo:</strong> Smith Family — Itinerary #12345</li></ul><p class='payment-center__text payment-center__text--caption'>Please note that our Zelle account is a business account registered under TravelPay Demo LLC, so you may not be asked for a first and last name when sending payment.</p><h3 class='payment-center__subtitle'>Scan to Pay by Zelle</h3><p class='payment-center__text'>You may also scan the QR code below from your banking app if your bank supports Zelle QR code payments. Before submitting payment, please confirm that the recipient shows as TravelPay Demo LLC / payments@example.com. Our Zelle account is registered as a business account under TravelPay Demo LLC, not under an individual first and last name.</p><h3 class='payment-center__subtitle'>Important Notes</h3><p class='payment-center__text'>Many banks have daily or weekly Zelle limits. If your payment amount exceeds your bank’s limit, you may need to send the payment over multiple days or choose ACH / wire transfer instead. Zelle payments are usually received quickly, but availability and timing may depend on your bank. Please do not send payment to a personal name or personal account. Payments should only be sent to TravelPay Demo LLC.</p><h3 class='payment-center__subtitle'>After Sending Payment</h3><p class='payment-center__text'>After you send your payment, please notify your travel coordinator and include:</p><ul class='payment-center__list'><li class='payment-center__list-item'>Name on the payment</li><li class='payment-center__list-item'>Payment amount</li><li class='payment-center__list-item'>Date sent</li><li class='payment-center__list-item'>Itinerary number</li><li class='payment-center__list-item'>Confirmation number or screenshot, if available</li></ul><p class='payment-center__text'>Once your payment has been received and verified, our team will officially confirm your reservations and send your final confirmation details.</p><h3 class='payment-center__subtitle'>Security Reminder</h3><p class='payment-center__text'>TravelPay Demo LLC will never ask you to send payment to a personal Zelle account. If you receive an email, text message, or phone call asking you to use different payment instructions, please verify directly with your travel coordinator or call our official number before sending funds.</p>"
+            },
+            "ach_wire": {
+                "title": "<h2 class='payment-center__title'>ACH, Wire Transfer & Bank Deposit Instructions</h2>",
+                "content": "<p class='payment-center__text'>Thank you for choosing to pay by ACH, wire transfer, or bank deposit. These payment methods allow you to avoid the 3.5% credit card processing fee.</p><div class='payment-center__alert'><p class='payment-center__alert-text'>Please use the instructions below only for payments to <strong>TravelPay Demo LLC</strong>. If you receive any separate email requesting different banking information, please contact your travel coordinator or call us directly at 1-800-555-0100 before sending payment.</p></div><h3 class='payment-center__subtitle'>Before Sending Payment</h3><p class='payment-center__text'>Please confirm that you have reviewed:</p><ul class='payment-center__list'><li class='payment-center__list-item'>Your custom itinerary</li><li class='payment-center__list-item'>Your payment amount</li><li class='payment-center__list-item'>Your Client Agreement</li><li class='payment-center__list-item'>Our payment and cancellation policies</li></ul><p class='payment-center__text'>Please include your <strong>name and itinerary number</strong> with your payment whenever possible so we can match your payment correctly.</p><h3 class='payment-center__subtitle'>ACH or Wire Transfer</h3><p class='payment-center__text'>Please use the banking information below for ACH or wire payments.</p><h4 class='payment-center__heading-four'>Bank Information</h4><ul class='payment-center__list-data'><li class='payment-center__data-item'><strong>Beneficiary Bank Name:</strong> Example National Bank</li><li class='payment-center__data-item'><strong>Beneficiary Bank ABA Routing Number — Wire Transfers:</strong> 000000000</li><li class='payment-center__data-item'><strong>Beneficiary Bank ABA Routing Number — ACH Transfers:</strong> 111111111</li><li class='payment-center__data-item'><strong>SWIFT Code:</strong> DEMOUS00</li><li class='payment-center__data-item'><strong>Beneficiary:</strong> TravelPay Demo LLC</li><li class='payment-center__data-item'><strong>Account Number:</strong> 0000000000</li><li class='payment-center__data-item'><strong>Reference / Memo:</strong> Your Name — Itinerary #[Your Itinerary Number]</li></ul><h4 class='payment-center__heading-four'>Bank Address</h4><p class='payment-center__text'>Example National Bank<br>100 Sample Street<br>Anytown, ST 00000<br>United States<br>Tel: 555-0101</p><h4 class='payment-center__heading-four'>Beneficiary Address</h4><p class='payment-center__text'>TravelPay Demo LLC<br>200 Demo Avenue, Suite 1<br>Anytown, ST 00000<br>United States<br>Tel: 1-800-555-0100</p><h4 class='payment-center__heading-four'>Important Notes</h4><p class='payment-center__text'>For domestic U.S. transfers, please use the correct routing number for ACH or wire transfers. These are usually different. For international wire transfers, your bank may request the SWIFT code. If your bank requires 11 characters, it may add three X’s at the end of the SWIFT code (Example: <strong>DEMOUS00XXX</strong>).</p><h3 class='payment-center__subtitle'>Bank Deposit</h3><p class='payment-center__text'>If you have a Example National Bank branch nearby, you may be able to make a bank deposit directly into our business account using the banking information above. Please ask the bank to include your name and itinerary number in the deposit reference if possible.</p><h3 class='payment-center__subtitle'>After Sending Payment</h3><p class='payment-center__text'>After you send your payment, please notify your travel coordinator and include:</p><ul class='payment-center__list'><li class='payment-center__list-item'>Name on the payment</li><li class='payment-center__list-item'>Payment amount</li><li class='payment-center__list-item'>Payment method</li><li class='payment-center__list-item'>Date sent</li><li class='payment-center__list-item'>Itinerary number</li><li class='payment-center__list-item'>Confirmation number or receipt, if available</li></ul><p class='payment-center__text'>ACH and wire transfers may take 1–2 business days to arrive. International wires may take longer depending on the sending bank. Once your payment has been received and verified, our team will officially confirm your reservations and send your final confirmation details.</p><h3 class='payment-center__subtitle'>Security Reminder</h3><p class='payment-center__text'>TravelPay Demo LLC will never ask you to send payment to a personal bank account. If you receive an email, text message, or phone call asking you to use different payment instructions, please verify directly with your travel coordinator or call our official number before sending funds.</p>"
+            }
+        }
+    }
+}
