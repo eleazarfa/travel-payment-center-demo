@@ -47,10 +47,10 @@ define( 'CF_TURNSTILE_SITE_KEY', '1x00000000000000000000AA' );
 define( 'CF_TURNSTILE_SECRET_KEY', '1x0000000000000000000000000000000AA' );
 define( 'CF_TURNSTILE_VERIFY_URL', 'https://challenges.cloudflare.com/turnstile/v0/siteverify' );
 
-// Surcharges (decimal, e.g. 0.035 = 3.5%).
-define( 'CC_SURCHARGE_CREDIT_CARD', 0.035 );
+// Surcharges, as a percentage (3.5 = 3.5%).
+define( 'CC_SURCHARGE_CREDIT_CARD', 3.5 );
 define( 'CC_SURCHARGE_DEBIT_CARD', 0.0 );
-define( 'CC_SURCHARGE_BNPL', 0.035 );
+define( 'CC_SURCHARGE_BNPL', 5.0 );
 define( 'CC_SURCHARGE_ACH_WIRE', 0.0 );
 define( 'CC_SURCHARGE_ZELLE', 0.0 );
 
