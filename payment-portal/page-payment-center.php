@@ -10,9 +10,9 @@ $payment_step = get_query_var('payment_step');
 $current_view = isset($_GET['step']) ? sanitize_text_field($_GET['step']) : '';
 $show_back_link = (!empty($payment_step) || $current_view === 'thank-you');
 
-$localized_strings = cc_get_payment_portal_strings();
+$localized_strings = tp_get_payment_portal_strings();
 
-$credit_card_surcharge = defined('CC_SURCHARGE_CREDIT_CARD') ? floatval(CC_SURCHARGE_CREDIT_CARD) : 3.5;
+$credit_card_surcharge = defined('TP_SURCHARGE_CREDIT_CARD') ? floatval(TP_SURCHARGE_CREDIT_CARD) : 3.5;
 $credit_card_surcharge_display = rtrim(rtrim(number_format($credit_card_surcharge, 2, '.', ''), '0'), '.');
 
 if (!empty($localized_strings['payment_center']['hub']['content']) && is_string($localized_strings['payment_center']['hub']['content'])) {
@@ -25,7 +25,7 @@ if (!empty($localized_strings['payment_center']['hub']['content']) && is_string(
 
 add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style(
-        'cc-payment-portal-styles',
+        'tp-payment-portal-styles',
         get_template_directory_uri() . '/payment-portal/assets/css/payment-portal.css',
         array(),
         null
@@ -49,7 +49,7 @@ get_header();
 
     <?php
     if ($current_view === 'thank-you') :
-        echo "<script>(function(){try{window.sessionStorage.removeItem('cc_payment_center_form_draft');}catch(e){}})();</script>";
+        echo "<script>(function(){try{window.sessionStorage.removeItem('tp_payment_center_form_draft');}catch(e){}})();</script>";
         get_template_part('payment-portal/step', 'thank-you');
 
     elseif (!empty($payment_step) && in_array($payment_step, ['wire', 'zelle', 'client-agreement'])) :
@@ -195,14 +195,14 @@ get_header();
             window.ccPaymentCenterI18n = <?php echo json_encode($localized_strings); ?>;
 
             window.ccPaymentGatewayRates = {
-                credit_card: <?php echo defined('CC_SURCHARGE_CREDIT_CARD') ? CC_SURCHARGE_CREDIT_CARD : 3.5; ?>,
-                /* debit_card: <?php echo defined('CC_SURCHARGE_DEBIT_CARD') ? CC_SURCHARGE_DEBIT_CARD : 0.0; ?>, */
-                wallets: <?php echo defined('CC_SURCHARGE_CREDIT_CARD') ? CC_SURCHARGE_CREDIT_CARD : 3.5; ?>,
-                bnpl: <?php echo defined('CC_SURCHARGE_BNPL') ? CC_SURCHARGE_BNPL : 5.0; ?>,
-                ach_bank_transfer: <?php echo defined('CC_SURCHARGE_ACH_WIRE') ? CC_SURCHARGE_ACH_WIRE : 0.0; ?>,
-                wire_transfer: <?php echo defined('CC_SURCHARGE_ACH_WIRE') ? CC_SURCHARGE_ACH_WIRE : 0.0; ?>,
-                ach_wire: <?php echo defined('CC_SURCHARGE_ACH_WIRE') ? CC_SURCHARGE_ACH_WIRE : 0.0; ?>,
-                zelle: <?php echo defined('CC_SURCHARGE_ZELLE') ? CC_SURCHARGE_ZELLE : 0.0; ?>
+                credit_card: <?php echo defined('TP_SURCHARGE_CREDIT_CARD') ? TP_SURCHARGE_CREDIT_CARD : 3.5; ?>,
+                /* debit_card: <?php echo defined('TP_SURCHARGE_DEBIT_CARD') ? TP_SURCHARGE_DEBIT_CARD : 0.0; ?>, */
+                wallets: <?php echo defined('TP_SURCHARGE_CREDIT_CARD') ? TP_SURCHARGE_CREDIT_CARD : 3.5; ?>,
+                bnpl: <?php echo defined('TP_SURCHARGE_BNPL') ? TP_SURCHARGE_BNPL : 5.0; ?>,
+                ach_bank_transfer: <?php echo defined('TP_SURCHARGE_ACH_WIRE') ? TP_SURCHARGE_ACH_WIRE : 0.0; ?>,
+                wire_transfer: <?php echo defined('TP_SURCHARGE_ACH_WIRE') ? TP_SURCHARGE_ACH_WIRE : 0.0; ?>,
+                ach_wire: <?php echo defined('TP_SURCHARGE_ACH_WIRE') ? TP_SURCHARGE_ACH_WIRE : 0.0; ?>,
+                zelle: <?php echo defined('TP_SURCHARGE_ZELLE') ? TP_SURCHARGE_ZELLE : 0.0; ?>
             };
 
             function resolveTranslationValue(source, path) {
@@ -360,7 +360,7 @@ get_header();
                 const typeSelect = document.getElementById('payment_type');
                 const summaryWrapper = document.getElementById('payment-summary-wrapper');
                 const backLinkAnchor = document.getElementById('payment-center-back-link-anchor');
-                const draftStorageKey = 'cc_payment_center_form_draft';
+                const draftStorageKey = 'tp_payment_center_form_draft';
 
                 const __t = window.__t || window.ccPaymentPortalTranslate || function(path, fallback) {
                     return fallback;

@@ -33,7 +33,7 @@ add_action( 'after_setup_theme', 'testing_setup' );
 /**
  * Return localized payment-portal strings for the active language.
  */
-function cc_get_payment_portal_strings( $lang = '' ) {
+function tp_get_payment_portal_strings( $lang = '' ) {
     if ( empty( $lang ) ) {
         $lang = function_exists( 'pll_current_language' ) ? pll_current_language() : 'en';
     }
@@ -61,9 +61,9 @@ function cc_get_payment_portal_strings( $lang = '' ) {
 /**
  * Resolve a dot-path translation key from the localized portal JSON.
  */
-function cc_payment_portal_translate( $path, $fallback = '', $strings = null ) {
+function tp_payment_portal_translate( $path, $fallback = '', $strings = null ) {
     if ( null === $strings ) {
-        $strings = cc_get_payment_portal_strings();
+        $strings = tp_get_payment_portal_strings();
     }
 
     $keys = explode( '.', $path );
@@ -84,74 +84,74 @@ function cc_payment_portal_translate( $path, $fallback = '', $strings = null ) {
  * Backward-compatible alias used by existing templates.
  */
 function __t_php( $path, $fallback = '', $strings = null ) {
-    return cc_payment_portal_translate( $path, $fallback, $strings );
+    return tp_payment_portal_translate( $path, $fallback, $strings );
 }
 
-$cc_portal_env_file = get_template_directory() . '/payment-portal/environment.php';
-if ( ! file_exists( $cc_portal_env_file ) ) {
+$tp_portal_env_file = get_template_directory() . '/payment-portal/environment.php';
+if ( ! file_exists( $tp_portal_env_file ) ) {
     // Fall back to the example config so the demo runs out of the box.
-    $cc_portal_env_file = get_template_directory() . '/payment-portal/environment.example.php';
+    $tp_portal_env_file = get_template_directory() . '/payment-portal/environment.example.php';
 }
-require_once $cc_portal_env_file;
+require_once $tp_portal_env_file;
 
-if ( ! defined( 'CC_SURCHARGE_DEBIT_CARD' ) ) {
-    define( 'CC_SURCHARGE_DEBIT_CARD', 0.0 );
+if ( ! defined( 'TP_SURCHARGE_DEBIT_CARD' ) ) {
+    define( 'TP_SURCHARGE_DEBIT_CARD', 0.0 );
 }
 
 // Payment portal query vars.
-function cr_payment_portal_query_vars( $vars ) {
+function tp_payment_portal_query_vars( $vars ) {
     $vars[] = 'payment_step';
     return $vars;
 }
-add_filter( 'query_vars', 'cr_payment_portal_query_vars' );
+add_filter( 'query_vars', 'tp_payment_portal_query_vars' );
 
-function cr_payment_portal_rewrite_rules() {
+function tp_payment_portal_rewrite_rules() {
     add_rewrite_rule('^payments/(wire|zelle|client-agreement)/?', 'index.php?pagename=payments&payment_step=$matches[1]', 'top');
     /* add_rewrite_rule('^payments/(stripe|clover|converge|debit)/?', 'index.php?pagename=payments', 'top'); */
 }
-add_action( 'init', 'cr_payment_portal_rewrite_rules' );
+add_action( 'init', 'tp_payment_portal_rewrite_rules' );
 
 // Payment portal REST endpoints.
 add_action( 'rest_api_init', function () {
     register_rest_route( 'payment-portal/v1', '/create-intent', array(
         'methods'             => 'POST',
-        'callback'            => 'cc_create_stripe_payment_intent',
+        'callback'            => 'tp_create_stripe_payment_intent',
         'permission_callback' => '__return_true',
     ));
 
     register_rest_route( 'payment-portal/v1', '/create-clover-charge', array(
         'methods'             => 'POST',
-        'callback'            => 'cc_handle_clover_charge',
+        'callback'            => 'tp_handle_clover_charge',
         'permission_callback' => '__return_true',
     ));
 
     register_rest_route( 'payment-portal/v1', '/create-converge-charge', array(
-        'methods' => 'POST', 'callback' => 'cc_handle_converge_charge', 'permission_callback' => '__return_true'
+        'methods' => 'POST', 'callback' => 'tp_handle_converge_charge', 'permission_callback' => '__return_true'
     ));
 
     /* register_rest_route( 'payment-portal/v1', '/create-debit-charge', array(
         'methods'             => 'POST',
-        'callback'            => 'cc_handle_debit_charge',
+        'callback'            => 'tp_handle_debit_charge',
         'permission_callback' => '__return_true',
     )); */
 
     register_rest_route( 'payment-portal/v1', '/notify-payment-result', array(
         'methods'             => 'POST',
-        'callback'            => 'cc_handle_payment_result_notification',
+        'callback'            => 'tp_handle_payment_result_notification',
         'permission_callback' => '__return_true',
     ));
 });
 
-function cc_verify_turnstile_request( WP_REST_Request $request, array $params ) {
+function tp_verify_turnstile_request( WP_REST_Request $request, array $params ) {
     $secret_key = defined( 'CF_TURNSTILE_SECRET_KEY' ) ? trim( CF_TURNSTILE_SECRET_KEY ) : '';
     if ( empty( $secret_key ) ) {
-        $msg = cc_payment_portal_translate( 'payment_center.api.turnstile_not_configured', 'Security validation is not configured.' );
+        $msg = tp_payment_portal_translate( 'payment_center.api.turnstile_not_configured', 'Security validation is not configured.' );
         return new WP_Error( 'turnstile_not_configured', $msg, array( 'status' => 500 ) );
     }
 
     $turnstile_token = isset( $params['turnstile_token'] ) ? sanitize_text_field( $params['turnstile_token'] ) : '';
     if ( empty( $turnstile_token ) ) {
-        $msg = cc_payment_portal_translate( 'payment_center.api.turnstile_required', 'Please complete the security challenge before submitting.' );
+        $msg = tp_payment_portal_translate( 'payment_center.api.turnstile_required', 'Please complete the security challenge before submitting.' );
         return new WP_Error( 'turnstile_required', $msg, array( 'status' => 400 ) );
     }
 
@@ -180,15 +180,15 @@ function cc_verify_turnstile_request( WP_REST_Request $request, array $params ) 
     $is_valid = is_array( $verify_body ) && ! empty( $verify_body['success'] );
 
     if ( ! $is_valid ) {
-        $msg = cc_payment_portal_translate( 'payment_center.api.turnstile_failed', 'Security validation failed. Please try again.' );
+        $msg = tp_payment_portal_translate( 'payment_center.api.turnstile_failed', 'Security validation failed. Please try again.' );
         return new WP_Error( 'turnstile_failed', $msg, array( 'status' => 400 ) );
     }
 
     return true;
 }
 
-function cc_payment_portal_notification_recipient() {
-    $configured = defined( 'CC_PAYMENT_PORTAL_NOTIFICATIONS_EMAIL' ) ? sanitize_email( CC_PAYMENT_PORTAL_NOTIFICATIONS_EMAIL ) : '';
+function tp_payment_portal_notification_recipient() {
+    $configured = defined( 'TP_PAYMENT_PORTAL_NOTIFICATIONS_EMAIL' ) ? sanitize_email( TP_PAYMENT_PORTAL_NOTIFICATIONS_EMAIL ) : '';
     if ( ! empty( $configured ) && is_email( $configured ) ) {
         return $configured;
     }
@@ -201,7 +201,7 @@ function cc_payment_portal_notification_recipient() {
     return '';
 }
 
-function cc_payment_portal_parse_notification_emails( $configured_list ) {
+function tp_payment_portal_parse_notification_emails( $configured_list ) {
     $recipients = array();
 
     if ( is_string( $configured_list ) ) {
@@ -222,36 +222,36 @@ function cc_payment_portal_parse_notification_emails( $configured_list ) {
     return $recipients;
 }
 
-function cc_payment_portal_notification_recipients( $status = '' ) {
+function tp_payment_portal_notification_recipients( $status = '' ) {
     $recipients = array();
     $normalized_status = strtoupper( sanitize_text_field( (string) $status ) );
 
-    if ( 'SUCCESS' === $normalized_status && defined( 'CC_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_SUCCESS' ) ) {
-        $recipients = cc_payment_portal_parse_notification_emails( CC_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_SUCCESS );
+    if ( 'SUCCESS' === $normalized_status && defined( 'TP_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_SUCCESS' ) ) {
+        $recipients = tp_payment_portal_parse_notification_emails( TP_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_SUCCESS );
     } elseif ( 'ATTEMPT' === $normalized_status ) {
-        if ( defined( 'CC_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_ATTEMPT' ) ) {
-            $recipients = cc_payment_portal_parse_notification_emails( CC_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_ATTEMPT );
+        if ( defined( 'TP_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_ATTEMPT' ) ) {
+            $recipients = tp_payment_portal_parse_notification_emails( TP_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_ATTEMPT );
         }
 
-        if ( empty( $recipients ) && defined( 'CC_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_ATTEMPT_FAILED' ) ) {
-            $recipients = cc_payment_portal_parse_notification_emails( CC_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_ATTEMPT_FAILED );
+        if ( empty( $recipients ) && defined( 'TP_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_ATTEMPT_FAILED' ) ) {
+            $recipients = tp_payment_portal_parse_notification_emails( TP_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_ATTEMPT_FAILED );
         }
     } elseif ( 'FAILED' === $normalized_status ) {
-        if ( defined( 'CC_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_FAILED' ) ) {
-            $recipients = cc_payment_portal_parse_notification_emails( CC_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_FAILED );
+        if ( defined( 'TP_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_FAILED' ) ) {
+            $recipients = tp_payment_portal_parse_notification_emails( TP_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_FAILED );
         }
 
-        if ( empty( $recipients ) && defined( 'CC_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_ATTEMPT_FAILED' ) ) {
-            $recipients = cc_payment_portal_parse_notification_emails( CC_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_ATTEMPT_FAILED );
+        if ( empty( $recipients ) && defined( 'TP_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_ATTEMPT_FAILED' ) ) {
+            $recipients = tp_payment_portal_parse_notification_emails( TP_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS_ATTEMPT_FAILED );
         }
     }
 
-    if ( empty( $recipients ) && defined( 'CC_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS' ) ) {
-        $recipients = cc_payment_portal_parse_notification_emails( CC_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS );
+    if ( empty( $recipients ) && defined( 'TP_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS' ) ) {
+        $recipients = tp_payment_portal_parse_notification_emails( TP_PAYMENT_PORTAL_NOTIFICATIONS_EMAILS );
     }
 
     if ( empty( $recipients ) ) {
-        $legacy_recipient = cc_payment_portal_notification_recipient();
+        $legacy_recipient = tp_payment_portal_notification_recipient();
         if ( ! empty( $legacy_recipient ) ) {
             $recipients[] = $legacy_recipient;
         }
@@ -269,7 +269,7 @@ function cc_payment_portal_notification_recipients( $status = '' ) {
     return $recipients;
 }
 
-function cc_payment_portal_format_notification_value( $value ) {
+function tp_payment_portal_format_notification_value( $value ) {
     if ( is_array( $value ) || is_object( $value ) ) {
         return wp_json_encode( $value, JSON_UNESCAPED_SLASHES );
     }
@@ -281,13 +281,13 @@ function cc_payment_portal_format_notification_value( $value ) {
     return (string) $value;
 }
 
-function cc_payment_portal_build_notification_html( $subject, array $detail_rows, $payload_json, $gateway_response_json ) {
+function tp_payment_portal_build_notification_html( $subject, array $detail_rows, $payload_json, $gateway_response_json ) {
     $rows_html = '';
 
     foreach ( $detail_rows as $label => $value ) {
         $rows_html .= '<tr>';
         $rows_html .= '<td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;font-weight:600;color:#0f172a;width:220px;">' . esc_html( (string) $label ) . '</td>';
-        $rows_html .= '<td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;color:#334155;">' . esc_html( cc_payment_portal_format_notification_value( $value ) ) . '</td>';
+        $rows_html .= '<td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;color:#334155;">' . esc_html( tp_payment_portal_format_notification_value( $value ) ) . '</td>';
         $rows_html .= '</tr>';
     }
 
@@ -313,7 +313,7 @@ function cc_payment_portal_build_notification_html( $subject, array $detail_rows
     return $html;
 }
 
-function cc_payment_portal_mask_value( $value, $visible_tail = 4 ) {
+function tp_payment_portal_mask_value( $value, $visible_tail = 4 ) {
     $value = (string) $value;
     $length = strlen( $value );
 
@@ -328,7 +328,7 @@ function cc_payment_portal_mask_value( $value, $visible_tail = 4 ) {
     return str_repeat( '*', $length - $visible_tail ) . substr( $value, -$visible_tail );
 }
 
-function cc_payment_portal_sanitize_notification_payload( $data ) {
+function tp_payment_portal_sanitize_notification_payload( $data ) {
     if ( is_object( $data ) ) {
         $data = (array) $data;
     }
@@ -343,7 +343,7 @@ function cc_payment_portal_sanitize_notification_payload( $data ) {
         $normalized_key = strtolower( (string) $key );
 
         if ( is_array( $value ) || is_object( $value ) ) {
-            $sanitized[ $key ] = cc_payment_portal_sanitize_notification_payload( $value );
+            $sanitized[ $key ] = tp_payment_portal_sanitize_notification_payload( $value );
             continue;
         }
 
@@ -353,12 +353,12 @@ function cc_payment_portal_sanitize_notification_payload( $data ) {
         }
 
         if ( in_array( $normalized_key, array( 'card_number', 'ssl_card_number' ), true ) ) {
-            $sanitized[ $key ] = cc_payment_portal_mask_value( $value, 4 );
+            $sanitized[ $key ] = tp_payment_portal_mask_value( $value, 4 );
             continue;
         }
 
         if ( in_array( $normalized_key, array( 'clover_token', 'turnstile_token', 'payment_method_id', 'client_secret' ), true ) ) {
-            $sanitized[ $key ] = cc_payment_portal_mask_value( $value, 6 );
+            $sanitized[ $key ] = tp_payment_portal_mask_value( $value, 6 );
             continue;
         }
 
@@ -368,7 +368,7 @@ function cc_payment_portal_sanitize_notification_payload( $data ) {
     return $sanitized;
 }
 
-function cc_payment_portal_detect_client_ip() {
+function tp_payment_portal_detect_client_ip() {
     $headers = array(
         isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ? wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) : '',
         isset( $_SERVER['HTTP_TRUE_CLIENT_IP'] ) ? wp_unslash( $_SERVER['HTTP_TRUE_CLIENT_IP'] ) : '',
@@ -394,7 +394,7 @@ function cc_payment_portal_detect_client_ip() {
     return '';
 }
 
-function cc_payment_portal_format_subject_value( $value ) {
+function tp_payment_portal_format_subject_value( $value ) {
     $value = trim( (string) $value );
     if ( '' === $value ) {
         return '';
@@ -406,7 +406,7 @@ function cc_payment_portal_format_subject_value( $value ) {
     return ucwords( strtolower( $value ) );
 }
 
-function cc_payment_portal_build_notification_subject( $status, $gateway, $event, array $context = array() ) {
+function tp_payment_portal_build_notification_subject( $status, $gateway, $event, array $context = array() ) {
     $status = strtoupper( sanitize_text_field( (string) $status ) );
     $gateway = strtoupper( sanitize_text_field( (string) $gateway ) );
     $event = strtoupper( sanitize_text_field( (string) $event ) );
@@ -441,7 +441,7 @@ function cc_payment_portal_build_notification_subject( $status, $gateway, $event
 
     $payment_type_label = '';
     if ( '' !== $payment_type ) {
-        $payment_type_label = cc_payment_portal_format_subject_value( $payment_type );
+        $payment_type_label = tp_payment_portal_format_subject_value( $payment_type );
     }
 
     $amount_label = '';
@@ -510,21 +510,21 @@ function cc_payment_portal_build_notification_subject( $status, $gateway, $event
     return implode( ' ', $subject_parts );
 }
 
-function cc_payment_portal_send_notification( $gateway, $event, $status, array $context = array() ) {
+function tp_payment_portal_send_notification( $gateway, $event, $status, array $context = array() ) {
     $gateway = strtoupper( sanitize_text_field( (string) $gateway ) );
     $event   = strtoupper( sanitize_text_field( (string) $event ) );
     $status  = strtoupper( sanitize_text_field( (string) $status ) );
 
-    $recipients = cc_payment_portal_notification_recipients( $status );
+    $recipients = tp_payment_portal_notification_recipients( $status );
     if ( empty( $recipients ) ) {
         return false;
     }
 
-    $payload = isset( $context['payload'] ) ? cc_payment_portal_sanitize_notification_payload( $context['payload'] ) : array();
-    $gateway_response = isset( $context['gateway_response'] ) ? cc_payment_portal_sanitize_notification_payload( $context['gateway_response'] ) : array();
+    $payload = isset( $context['payload'] ) ? tp_payment_portal_sanitize_notification_payload( $context['payload'] ) : array();
+    $gateway_response = isset( $context['gateway_response'] ) ? tp_payment_portal_sanitize_notification_payload( $context['gateway_response'] ) : array();
 
     $itinerary = isset( $context['itinerary_number'] ) ? sanitize_text_field( (string) $context['itinerary_number'] ) : '';
-    $subject = cc_payment_portal_build_notification_subject( $status, $gateway, $event, array(
+    $subject = tp_payment_portal_build_notification_subject( $status, $gateway, $event, array(
         'client_name'      => isset( $context['client_name'] ) ? sanitize_text_field( (string) $context['client_name'] ) : '',
         'itinerary_number' => $itinerary,
         'payment_method'   => isset( $context['payment_method'] ) ? sanitize_text_field( (string) $context['payment_method'] ) : '',
@@ -535,13 +535,13 @@ function cc_payment_portal_send_notification( $gateway, $event, $status, array $
     ) );
 
     $detail_rows = array(
-        'Environment'      => defined( 'CC_PAYMENT_PORTAL_ENV' ) ? CC_PAYMENT_PORTAL_ENV : 'unknown',
+        'Environment'      => defined( 'TP_PAYMENT_PORTAL_ENV' ) ? TP_PAYMENT_PORTAL_ENV : 'unknown',
         'Gateway'          => $gateway,
         'Event'            => $event,
         'Status'           => $status,
         'Request ID'       => isset( $context['request_id'] ) ? sanitize_text_field( (string) $context['request_id'] ) : wp_generate_uuid4(),
         'Timestamp (UTC)'  => gmdate( 'Y-m-d H:i:s' ),
-        'Client IP'        => cc_payment_portal_detect_client_ip(),
+        'Client IP'        => tp_payment_portal_detect_client_ip(),
         'User Agent'       => isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '',
         'Client Name'      => isset( $context['client_name'] ) ? sanitize_text_field( (string) $context['client_name'] ) : '',
         'Email'            => isset( $context['email'] ) ? sanitize_email( $context['email'] ) : '',
@@ -559,7 +559,7 @@ function cc_payment_portal_send_notification( $gateway, $event, $status, array $
 
     $payload_json = wp_json_encode( $payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
     $gateway_response_json = wp_json_encode( $gateway_response, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
-    $html_message = cc_payment_portal_build_notification_html( $subject, $detail_rows, $payload_json, $gateway_response_json );
+    $html_message = tp_payment_portal_build_notification_html( $subject, $detail_rows, $payload_json, $gateway_response_json );
 
     return wp_mail(
         $recipients,
@@ -569,14 +569,14 @@ function cc_payment_portal_send_notification( $gateway, $event, $status, array $
     );
 }
 
-function cc_handle_payment_result_notification( WP_REST_Request $request ) {
+function tp_handle_payment_result_notification( WP_REST_Request $request ) {
     $params = $request->get_json_params();
 
     $gateway = isset( $params['gateway'] ) ? sanitize_text_field( $params['gateway'] ) : 'stripe';
     $event = isset( $params['event'] ) ? sanitize_text_field( $params['event'] ) : 'payment_result';
     $status = isset( $params['status'] ) ? sanitize_text_field( $params['status'] ) : 'unknown';
 
-    cc_payment_portal_send_notification( $gateway, $event, $status, array(
+    tp_payment_portal_send_notification( $gateway, $event, $status, array(
         'request_id'       => isset( $params['request_id'] ) ? sanitize_text_field( $params['request_id'] ) : wp_generate_uuid4(),
         'payload'          => $params,
         'gateway_response' => isset( $params['gateway_response'] ) ? $params['gateway_response'] : array(),
@@ -597,11 +597,11 @@ function cc_handle_payment_result_notification( WP_REST_Request $request ) {
     return rest_ensure_response( array( 'success' => true ) );
 }
 
-function cc_create_stripe_payment_intent( WP_REST_Request $request ) {
+function tp_create_stripe_payment_intent( WP_REST_Request $request ) {
     $params = $request->get_json_params();
     $request_id = wp_generate_uuid4();
 
-    cc_payment_portal_send_notification( 'stripe', 'intent_attempt', 'attempt', array(
+    tp_payment_portal_send_notification( 'stripe', 'intent_attempt', 'attempt', array(
         'request_id'       => $request_id,
         'payload'          => $params,
         'client_name'      => isset( $params['client_name'] ) ? $params['client_name'] : '',
@@ -612,9 +612,9 @@ function cc_create_stripe_payment_intent( WP_REST_Request $request ) {
         'payment_type'     => isset( $params['payment_type'] ) ? $params['payment_type'] : '',
     ) );
 
-    $turnstile_verification = cc_verify_turnstile_request( $request, $params );
+    $turnstile_verification = tp_verify_turnstile_request( $request, $params );
     if ( is_wp_error( $turnstile_verification ) ) {
-        cc_payment_portal_send_notification( 'stripe', 'intent_attempt', 'failed', array(
+        tp_payment_portal_send_notification( 'stripe', 'intent_attempt', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'gateway_response' => array( 'code' => $turnstile_verification->get_error_code() ),
@@ -634,8 +634,8 @@ function cc_create_stripe_payment_intent( WP_REST_Request $request ) {
     $payment_type   = sanitize_text_field( $params['payment_type'] );
     
     if ( $amount_applied <= 0 ) {
-        $msg = cc_payment_portal_translate( 'payment_center.api.invalid_amount', 'Amount must be greater than zero.' );
-        cc_payment_portal_send_notification( 'stripe', 'intent_attempt', 'failed', array(
+        $msg = tp_payment_portal_translate( 'payment_center.api.invalid_amount', 'Amount must be greater than zero.' );
+        tp_payment_portal_send_notification( 'stripe', 'intent_attempt', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'message'          => $msg,
@@ -655,11 +655,11 @@ function cc_create_stripe_payment_intent( WP_REST_Request $request ) {
     $payment_types_allowed = array( 'card' );
 
     if ( $payment_method === 'credit_card' || $payment_method === 'wallets' ) {
-        $rate_percentage = floatval( CC_SURCHARGE_CREDIT_CARD );
+        $rate_percentage = floatval( TP_SURCHARGE_CREDIT_CARD );
         $processor_destination = 'Stripe Credit Card/Express Wallet Processing';
         $payment_types_allowed = array( 'card' ); // Stripe Elements wallets require card payment method type.
     } elseif ( $payment_method === 'bnpl' ) {
-        $rate_percentage = floatval( CC_SURCHARGE_BNPL );
+        $rate_percentage = floatval( TP_SURCHARGE_BNPL );
         $processor_destination = 'Stripe Affirm/Klarna BNPL API';
         $payment_types_allowed = array( 'klarna', 'affirm' );
     }
@@ -670,8 +670,8 @@ function cc_create_stripe_payment_intent( WP_REST_Request $request ) {
 
     $secret_key = defined('STRIPE_TEST_SECRET_KEY') ? STRIPE_TEST_SECRET_KEY : '';
     if ( empty( $secret_key ) ) {
-        $msg = cc_payment_portal_translate( 'payment_center.api.missing_key', 'Stripe key not found.' );
-        cc_payment_portal_send_notification( 'stripe', 'intent_attempt', 'failed', array(
+        $msg = tp_payment_portal_translate( 'payment_center.api.missing_key', 'Stripe key not found.' );
+        tp_payment_portal_send_notification( 'stripe', 'intent_attempt', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'message'          => $msg,
@@ -689,7 +689,7 @@ function cc_create_stripe_payment_intent( WP_REST_Request $request ) {
         return new WP_Error( 'missing_key', $msg, array( 'status' => 500 ) );
     }
 
-    $url = CC_STRIPE_PAYMENT_INTENTS_URL;
+    $url = TP_STRIPE_PAYMENT_INTENTS_URL;
 
     $payment_method_label = 'Card Payment';
     if ( $payment_method === 'credit_card' ) {
@@ -749,7 +749,7 @@ function cc_create_stripe_payment_intent( WP_REST_Request $request ) {
     ));
 
     if ( is_wp_error( $response ) ) {
-        cc_payment_portal_send_notification( 'stripe', 'intent_attempt', 'failed', array(
+        tp_payment_portal_send_notification( 'stripe', 'intent_attempt', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'message'          => $response->get_error_message(),
@@ -769,7 +769,7 @@ function cc_create_stripe_payment_intent( WP_REST_Request $request ) {
 
     $response_body = json_decode( wp_remote_retrieve_body( $response ), true );
     if ( isset( $response_body['error'] ) ) {
-        cc_payment_portal_send_notification( 'stripe', 'intent_attempt', 'failed', array(
+        tp_payment_portal_send_notification( 'stripe', 'intent_attempt', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'gateway_response' => $response_body,
@@ -788,7 +788,7 @@ function cc_create_stripe_payment_intent( WP_REST_Request $request ) {
         return new WP_Error( 'stripe_api_error', $response_body['error']['message'], array( 'status' => 400 ) );
     }
 
-    cc_payment_portal_send_notification( 'stripe', 'intent_created', 'success', array(
+    tp_payment_portal_send_notification( 'stripe', 'intent_created', 'success', array(
         'request_id'       => $request_id,
         'payload'          => $params,
         'gateway_response' => $response_body,
@@ -812,11 +812,11 @@ function cc_create_stripe_payment_intent( WP_REST_Request $request ) {
     ));
 }
 
-function cc_handle_debit_charge( WP_REST_Request $request ) {
+function tp_handle_debit_charge( WP_REST_Request $request ) {
     $params = $request->get_json_params();
     $request_id = wp_generate_uuid4();
 
-    cc_payment_portal_send_notification( 'debit', 'charge_attempt', 'attempt', array(
+    tp_payment_portal_send_notification( 'debit', 'charge_attempt', 'attempt', array(
         'request_id'       => $request_id,
         'payload'          => $params,
         'client_name'      => isset( $params['client_name'] ) ? $params['client_name'] : '',
@@ -827,9 +827,9 @@ function cc_handle_debit_charge( WP_REST_Request $request ) {
         'payment_type'     => isset( $params['payment_type'] ) ? $params['payment_type'] : '',
     ) );
 
-    $turnstile_verification = cc_verify_turnstile_request( $request, $params );
+    $turnstile_verification = tp_verify_turnstile_request( $request, $params );
     if ( is_wp_error( $turnstile_verification ) ) {
-        cc_payment_portal_send_notification( 'debit', 'charge_attempt', 'failed', array(
+        tp_payment_portal_send_notification( 'debit', 'charge_attempt', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'gateway_response' => array( 'code' => $turnstile_verification->get_error_code() ),
@@ -853,8 +853,8 @@ function cc_handle_debit_charge( WP_REST_Request $request ) {
     $email              = isset( $params['email'] ) ? sanitize_email( $params['email'] ) : '';
 
     if ( $amount_applied <= 0 || empty( $payment_method_id ) ) {
-        $msg = cc_payment_portal_translate( 'payment_center.api.invalid_payload', 'Missing payment token parameters.' );
-        cc_payment_portal_send_notification( 'debit', 'charge_attempt', 'failed', array(
+        $msg = tp_payment_portal_translate( 'payment_center.api.invalid_payload', 'Missing payment token parameters.' );
+        tp_payment_portal_send_notification( 'debit', 'charge_attempt', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'message'          => $msg,
@@ -884,8 +884,8 @@ function cc_handle_debit_charge( WP_REST_Request $request ) {
 
     $secret_key = defined( 'STRIPE_TEST_SECRET_KEY' ) ? STRIPE_TEST_SECRET_KEY : '';
     if ( empty( $secret_key ) ) {
-        $msg = cc_payment_portal_translate( 'payment_center.api.missing_key', 'Stripe key not found.' );
-        cc_payment_portal_send_notification( 'debit', 'charge_attempt', 'failed', array(
+        $msg = tp_payment_portal_translate( 'payment_center.api.missing_key', 'Stripe key not found.' );
+        tp_payment_portal_send_notification( 'debit', 'charge_attempt', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'message'          => $msg,
@@ -907,7 +907,7 @@ function cc_handle_debit_charge( WP_REST_Request $request ) {
     ) );
 
     if ( is_wp_error( $payment_method_response ) ) {
-        cc_payment_portal_send_notification( 'debit', 'charge_attempt', 'failed', array(
+        tp_payment_portal_send_notification( 'debit', 'charge_attempt', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'message'          => $payment_method_response->get_error_message(),
@@ -922,7 +922,7 @@ function cc_handle_debit_charge( WP_REST_Request $request ) {
 
     $payment_method_body = json_decode( wp_remote_retrieve_body( $payment_method_response ), true );
     if ( isset( $payment_method_body['error']['message'] ) ) {
-        cc_payment_portal_send_notification( 'debit', 'charge_attempt', 'failed', array(
+        tp_payment_portal_send_notification( 'debit', 'charge_attempt', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'gateway_response' => $payment_method_body,
@@ -939,8 +939,8 @@ function cc_handle_debit_charge( WP_REST_Request $request ) {
     $card_funding = isset( $payment_method_body['card']['funding'] ) ? strtolower( sanitize_text_field( $payment_method_body['card']['funding'] ) ) : 'unknown';
 
     if ( $card_funding === 'credit' ) {
-        $msg = cc_payment_portal_translate( 'payment_center.api.debit_credit_not_allowed', 'This card is credit. Please go back and select Credit Card payment method.' );
-        cc_payment_portal_send_notification( 'debit', 'charge_result', 'failed', array(
+        $msg = tp_payment_portal_translate( 'payment_center.api.debit_credit_not_allowed', 'This card is credit. Please go back and select Credit Card payment method.' );
+        tp_payment_portal_send_notification( 'debit', 'charge_result', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'gateway_response' => array( 'card_funding' => $card_funding ),
@@ -955,8 +955,8 @@ function cc_handle_debit_charge( WP_REST_Request $request ) {
     }
 
     if ( $card_funding === 'prepaid' || $card_funding === 'unknown' || $card_funding !== 'debit' ) {
-        $msg = cc_payment_portal_translate( 'payment_center.api.debit_invalid_funding', 'Only debit cards are accepted for this payment option.' );
-        cc_payment_portal_send_notification( 'debit', 'charge_result', 'failed', array(
+        $msg = tp_payment_portal_translate( 'payment_center.api.debit_invalid_funding', 'Only debit cards are accepted for this payment option.' );
+        tp_payment_portal_send_notification( 'debit', 'charge_result', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'gateway_response' => array( 'card_funding' => $card_funding ),
@@ -970,12 +970,12 @@ function cc_handle_debit_charge( WP_REST_Request $request ) {
         return new WP_Error( 'debit_invalid_funding', $msg, array( 'status' => 400 ) );
     }
 
-    $rate_percentage = floatval( CC_SURCHARGE_DEBIT_CARD );
+    $rate_percentage = floatval( TP_SURCHARGE_DEBIT_CARD );
     $fee_amount      = $amount_applied * ( $rate_percentage / 100 );
     $total_payment   = round( $amount_applied + $fee_amount, 2 );
     $amount_cents    = intval( round( $total_payment * 100 ) );
 
-    $intent_url = CC_STRIPE_PAYMENT_INTENTS_URL;
+    $intent_url = TP_STRIPE_PAYMENT_INTENTS_URL;
     $intent_body = array(
         'amount'         => $amount_cents,
         'currency'       => 'usd',
@@ -1012,7 +1012,7 @@ function cc_handle_debit_charge( WP_REST_Request $request ) {
     ) );
 
     if ( is_wp_error( $intent_response ) ) {
-        cc_payment_portal_send_notification( 'debit', 'charge_result', 'failed', array(
+        tp_payment_portal_send_notification( 'debit', 'charge_result', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'message'          => $intent_response->get_error_message(),
@@ -1030,7 +1030,7 @@ function cc_handle_debit_charge( WP_REST_Request $request ) {
 
     $intent_response_body = json_decode( wp_remote_retrieve_body( $intent_response ), true );
     if ( isset( $intent_response_body['error']['message'] ) ) {
-        cc_payment_portal_send_notification( 'debit', 'charge_result', 'failed', array(
+        tp_payment_portal_send_notification( 'debit', 'charge_result', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'gateway_response' => $intent_response_body,
@@ -1049,8 +1049,8 @@ function cc_handle_debit_charge( WP_REST_Request $request ) {
 
     $intent_status = isset( $intent_response_body['status'] ) ? sanitize_text_field( $intent_response_body['status'] ) : '';
     if ( $intent_status !== 'succeeded' ) {
-        $msg = cc_payment_portal_translate( 'payment_center.api.debit_payment_not_completed', 'Debit payment could not be completed.' );
-        cc_payment_portal_send_notification( 'debit', 'charge_result', 'failed', array(
+        $msg = tp_payment_portal_translate( 'payment_center.api.debit_payment_not_completed', 'Debit payment could not be completed.' );
+        tp_payment_portal_send_notification( 'debit', 'charge_result', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'gateway_response' => $intent_response_body,
@@ -1067,7 +1067,7 @@ function cc_handle_debit_charge( WP_REST_Request $request ) {
         return new WP_Error( 'debit_payment_not_completed', $msg, array( 'status' => 400 ) );
     }
 
-    cc_payment_portal_send_notification( 'debit', 'charge_result', 'success', array(
+    tp_payment_portal_send_notification( 'debit', 'charge_result', 'success', array(
         'request_id'       => $request_id,
         'payload'          => $params,
         'gateway_response' => $intent_response_body,
@@ -1088,11 +1088,11 @@ function cc_handle_debit_charge( WP_REST_Request $request ) {
     ) );
 }
 
-function cc_handle_clover_charge( WP_REST_Request $request ) {
+function tp_handle_clover_charge( WP_REST_Request $request ) {
     $params = $request->get_json_params();
     $request_id = wp_generate_uuid4();
 
-    cc_payment_portal_send_notification( 'clover', 'charge_attempt', 'attempt', array(
+    tp_payment_portal_send_notification( 'clover', 'charge_attempt', 'attempt', array(
         'request_id'       => $request_id,
         'payload'          => $params,
         'client_name'      => isset( $params['client_name'] ) ? $params['client_name'] : '',
@@ -1103,9 +1103,9 @@ function cc_handle_clover_charge( WP_REST_Request $request ) {
         'payment_type'     => isset( $params['payment_type'] ) ? $params['payment_type'] : '',
     ) );
 
-    $turnstile_verification = cc_verify_turnstile_request( $request, $params );
+    $turnstile_verification = tp_verify_turnstile_request( $request, $params );
     if ( is_wp_error( $turnstile_verification ) ) {
-        cc_payment_portal_send_notification( 'clover', 'charge_attempt', 'failed', array(
+        tp_payment_portal_send_notification( 'clover', 'charge_attempt', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'gateway_response' => array( 'code' => $turnstile_verification->get_error_code() ),
@@ -1132,8 +1132,8 @@ function cc_handle_clover_charge( WP_REST_Request $request ) {
     }
 
     if ( $amount_applied <= 0 || empty( $clover_token ) ) {
-        $msg = cc_payment_portal_translate( 'payment_center.api.missing_card_token', 'Missing card token or transaction amount.' );
-        cc_payment_portal_send_notification( 'clover', 'charge_attempt', 'failed', array(
+        $msg = tp_payment_portal_translate( 'payment_center.api.missing_card_token', 'Missing card token or transaction amount.' );
+        tp_payment_portal_send_notification( 'clover', 'charge_attempt', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'message'          => $msg,
@@ -1148,12 +1148,12 @@ function cc_handle_clover_charge( WP_REST_Request $request ) {
         return new WP_Error( 'invalid_data', $msg, array( 'status' => 400 ) );
     }
 
-    $rate_percentage = floatval( CC_SURCHARGE_CREDIT_CARD );
+    $rate_percentage = floatval( TP_SURCHARGE_CREDIT_CARD );
     $fee_amount      = round( $amount_applied * ( $rate_percentage / 100 ) );
     $total_payment   = round( $amount_applied + $fee_amount );
     $amount_in_cents = intval( round( $total_payment * 100 ) );
 
-    $url = CC_CLOVER_CHARGES_URL;
+    $url = TP_CLOVER_CHARGES_URL;
 
     $payment_type_label = 'Trip Deposit';
     if ( $payment_type === 'balance' ) {
@@ -1195,7 +1195,7 @@ function cc_handle_clover_charge( WP_REST_Request $request ) {
     ));
 
     if ( is_wp_error( $response ) ) {
-        cc_payment_portal_send_notification( 'clover', 'charge_result', 'failed', array(
+        tp_payment_portal_send_notification( 'clover', 'charge_result', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'message'          => $response->get_error_message(),
@@ -1226,7 +1226,7 @@ function cc_handle_clover_charge( WP_REST_Request $request ) {
             $error_msg = $response_body['message'];
         }
         
-        cc_payment_portal_send_notification( 'clover', 'charge_result', 'failed', array(
+        tp_payment_portal_send_notification( 'clover', 'charge_result', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'gateway_response' => $response_body,
@@ -1246,8 +1246,8 @@ function cc_handle_clover_charge( WP_REST_Request $request ) {
     }
 
     if ( ! isset( $response_body['id'] ) || empty( $response_body['id'] ) ) {
-        $msg = cc_payment_portal_translate( 'payment_center.api.payment_session_failed', 'Secure payment session could not be completed.' );
-        cc_payment_portal_send_notification( 'clover', 'charge_result', 'failed', array(
+        $msg = tp_payment_portal_translate( 'payment_center.api.payment_session_failed', 'Secure payment session could not be completed.' );
+        tp_payment_portal_send_notification( 'clover', 'charge_result', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'gateway_response' => $response_body,
@@ -1266,7 +1266,7 @@ function cc_handle_clover_charge( WP_REST_Request $request ) {
         return new WP_Error( 'clover_missing_id', $msg, array( 'status' => 500 ) );
     }
 
-    cc_payment_portal_send_notification( 'clover', 'charge_result', 'success', array(
+    tp_payment_portal_send_notification( 'clover', 'charge_result', 'success', array(
         'request_id'       => $request_id,
         'payload'          => $params,
         'gateway_response' => $response_body,
@@ -1289,11 +1289,11 @@ function cc_handle_clover_charge( WP_REST_Request $request ) {
     ));
 }
 
-function cc_handle_converge_charge( WP_REST_Request $request ) {
+function tp_handle_converge_charge( WP_REST_Request $request ) {
 	$params = $request->get_json_params();
     $request_id = wp_generate_uuid4();
 
-    cc_payment_portal_send_notification( 'converge', 'charge_attempt', 'attempt', array(
+    tp_payment_portal_send_notification( 'converge', 'charge_attempt', 'attempt', array(
         'request_id'       => $request_id,
         'payload'          => $params,
         'client_name'      => isset( $params['client_name'] ) ? $params['client_name'] : '',
@@ -1304,9 +1304,9 @@ function cc_handle_converge_charge( WP_REST_Request $request ) {
         'payment_type'     => isset( $params['payment_type'] ) ? $params['payment_type'] : '',
     ) );
 
-	$turnstile_verification = cc_verify_turnstile_request( $request, $params );
+	$turnstile_verification = tp_verify_turnstile_request( $request, $params );
 	if ( is_wp_error( $turnstile_verification ) ) {
-        cc_payment_portal_send_notification( 'converge', 'charge_attempt', 'failed', array(
+        tp_payment_portal_send_notification( 'converge', 'charge_attempt', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'gateway_response' => array( 'code' => $turnstile_verification->get_error_code() ),
@@ -1393,8 +1393,8 @@ function cc_handle_converge_charge( WP_REST_Request $request ) {
     $last_name  = substr( $last_name, 0, 30 );
 
         if ( $amount_applied <= 0 || empty( $email ) || empty( $phone ) || empty( $card_number ) || empty( $card_exp_date ) || empty( $billing_address ) || empty( $billing_zip ) || empty( $card_cvv ) ) {
-		$msg = cc_payment_portal_translate( 'payment_center.api.invalid_payload', 'Missing payment card parameters.' );
-            cc_payment_portal_send_notification( 'converge', 'charge_attempt', 'failed', array(
+		$msg = tp_payment_portal_translate( 'payment_center.api.invalid_payload', 'Missing payment card parameters.' );
+            tp_payment_portal_send_notification( 'converge', 'charge_attempt', 'failed', array(
                 'request_id'       => $request_id,
                 'payload'          => $params,
                 'message'          => $msg,
@@ -1430,8 +1430,8 @@ function cc_handle_converge_charge( WP_REST_Request $request ) {
 	}
 
 	if ( strlen( $exp_digits ) !== 4 ) {
-		$msg = cc_payment_portal_translate( 'payment_center.api.invalid_payload', 'Invalid card expiration date.' );
-        cc_payment_portal_send_notification( 'converge', 'charge_attempt', 'failed', array(
+		$msg = tp_payment_portal_translate( 'payment_center.api.invalid_payload', 'Invalid card expiration date.' );
+        tp_payment_portal_send_notification( 'converge', 'charge_attempt', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'message'          => $msg,
@@ -1446,7 +1446,7 @@ function cc_handle_converge_charge( WP_REST_Request $request ) {
 		return new WP_Error( 'invalid_expiration', $msg, array( 'status' => 400 ) );
 	}
 
-	$rate_percentage = floatval( CC_SURCHARGE_CREDIT_CARD );
+	$rate_percentage = floatval( TP_SURCHARGE_CREDIT_CARD );
     $fee_amount      = round( $amount_applied * ( $rate_percentage / 100 ) );
     $total_payment   = round( $amount_applied + $fee_amount );
 
@@ -1456,8 +1456,8 @@ function cc_handle_converge_charge( WP_REST_Request $request ) {
 	$process_url  = defined( 'URL_CONVERGE_PROCESS' ) ? URL_CONVERGE_PROCESS : '';
 
 	if ( empty( $merchant_id ) || empty( $user_id ) || empty( $terminal_pin ) || empty( $process_url ) ) {
-		$msg = cc_payment_portal_translate( 'payment_center.api.missing_key', 'Converge credentials are not configured.' );
-        cc_payment_portal_send_notification( 'converge', 'charge_attempt', 'failed', array(
+		$msg = tp_payment_portal_translate( 'payment_center.api.missing_key', 'Converge credentials are not configured.' );
+        tp_payment_portal_send_notification( 'converge', 'charge_attempt', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'message'          => $msg,
@@ -1517,7 +1517,7 @@ function cc_handle_converge_charge( WP_REST_Request $request ) {
 	);
 
 	if ( is_wp_error( $response ) ) {
-        cc_payment_portal_send_notification( 'converge', 'charge_result', 'failed', array(
+        tp_payment_portal_send_notification( 'converge', 'charge_result', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'message'          => $response->get_error_message(),
@@ -1543,8 +1543,8 @@ function cc_handle_converge_charge( WP_REST_Request $request ) {
     parse_str( $normalized_response, $response_body );
 
 	if ( $response_code < 200 || $response_code >= 300 ) {
-		$msg = cc_payment_portal_translate( 'payment_center.api.session_error', 'Could not reach the payment gateway.' );
-        cc_payment_portal_send_notification( 'converge', 'charge_result', 'failed', array(
+		$msg = tp_payment_portal_translate( 'payment_center.api.session_error', 'Could not reach the payment gateway.' );
+        tp_payment_portal_send_notification( 'converge', 'charge_result', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'gateway_response' => $response_body,
@@ -1571,9 +1571,9 @@ function cc_handle_converge_charge( WP_REST_Request $request ) {
 		$error_msg  = isset( $response_body['errorMessage'] ) ? sanitize_text_field( $response_body['errorMessage'] ) : '';
 		$result_msg = isset( $response_body['ssl_result_message'] ) ? sanitize_text_field( $response_body['ssl_result_message'] ) : '';
 
-		$decline_msg = ! empty( $result_msg ) ? $result_msg : ( ! empty( $error_msg ) ? $error_msg : cc_payment_portal_translate( 'payment_center.api.declined', 'Transaction declined.' ) );
+		$decline_msg = ! empty( $result_msg ) ? $result_msg : ( ! empty( $error_msg ) ? $error_msg : tp_payment_portal_translate( 'payment_center.api.declined', 'Transaction declined.' ) );
 
-        cc_payment_portal_send_notification( 'converge', 'charge_result', 'failed', array(
+        tp_payment_portal_send_notification( 'converge', 'charge_result', 'failed', array(
             'request_id'       => $request_id,
             'payload'          => $params,
             'gateway_response' => $response_body,
@@ -1602,7 +1602,7 @@ function cc_handle_converge_charge( WP_REST_Request $request ) {
 		);
 	}
 
-    cc_payment_portal_send_notification( 'converge', 'charge_result', 'success', array(
+    tp_payment_portal_send_notification( 'converge', 'charge_result', 'success', array(
         'request_id'       => $request_id,
         'payload'          => $params,
         'gateway_response' => $response_body,
